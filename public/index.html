@@ -568,6 +568,18 @@ body.mxon{overflow:hidden}
 .mxwimg{margin:-18px -18px 12px;height:190px;overflow:hidden;border-radius:20px 20px 0 0;background:var(--panel2)}
 .mxwimg img{width:100%;height:100%;object-fit:cover;display:block}
 @media (prefers-reduced-motion:reduce){.mxreveal,.mxreveal .cf,.mxflip{animation:none}}
+
+.insp{margin:0 0 16px}
+.inspr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.inspr::-webkit-scrollbar{display:none}
+.ic{flex:0 0 132px;scroll-snap-align:start;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:0 0 10px;text-align:left;overflow:hidden;cursor:pointer;font:inherit;color:inherit;transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 4px 14px rgba(22,50,77,.08)}
+.ic img{width:100%;height:84px;object-fit:cover;display:block;margin-bottom:8px}
+.ic b{display:block;padding:0 10px;font-size:15px}.ic small{display:block;padding:2px 10px 0;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,50,77,.16)}.ic:active,.ic.tap{transform:scale(.95)}
+.ic.sur{background:linear-gradient(135deg,#F6B94D,#FF8A4C);color:#fff;border:0}.ic.sur small{color:rgba(255,255,255,.9)}
+.ic .ie{display:flex;align-items:center;justify-content:center;height:84px;font-size:42px;margin-bottom:8px;transition:transform .45s ease}
+.ic.spin .ie{transform:rotate(360deg) scale(1.2)}
+@media (prefers-reduced-motion:reduce){.ic,.ic .ie{transition:none}}
 </style>
 <div id="mx" hidden role="dialog" aria-modal="true" aria-label="Il tuo match"><div class="mxin"><div id="mxbody"></div><div id="mxmap" hidden><div class="mxs22c"><div class="mxs22h"><span class="mxs22i">🗺️</span><div><b>Confronta i prezzi sui portali</b><p class="mxs" id="mxmapTxt"></p></div></div><button class="btn" type="button" id="mxmapGo">Mostra la mappa delle offerte</button><div id="mxmapBox"></div><p class="mxsrc">Offerte di Booking, Expedia e altri portali, tramite Stay22. <a id="mxmapLink" target="_blank" rel="noopener" href="https://www.stay22.com">Apri a tutto schermo ↗</a></p></div></div><div id="mxfoot"></div></div></div>
 <div class="bar"><div class="wrap">
@@ -603,14 +615,15 @@ body.mxon{overflow:hidden}
 <section class="s" id="cerca">
   <div class="sh">
     <h2>Dove ti fermi?</h2>
-    <p>Prima dove e quando. Poi, se vuoi, racconta il viaggio all'AI qui sotto: cerca sul web e ti dice quanto ogni posto è adatto a te.</p>
+    <p>Scegli la meta o lasciati sorprendere. Poi scrivi cosa ti serve, anche la cosa più strana: Giusto trova il tuo match.</p>
   </div>
   <div class="panel find">
+    <div class="insp"><p class="l" style="margin:0 0 8px">Non sai dove andare? Tocca una meta</p><div class="inspr" id="inspR"></div></div>
     <div class="quick">
       <div class="qf qwhere"><label class="l" for="where">Dove vuoi andare</label><input type="text" id="where" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="whereSug" placeholder="Città, zona o paese. Vuoto: meta a sorpresa 🎲"><div id="whereSug" class="wsug" role="listbox" hidden></div></div>
       <div class="qf"><label class="l" for="din">Arrivo</label><input type="date" id="din"></div>
       <div class="qf"><label class="l" for="dout">Partenza</label><input type="date" id="dout"></div>
-      <div class="qf"><div class="rv"><label class="l" for="budget">Budget a notte</label><output id="budgetO">80 €</output></div><input type="range" id="budget" min="20" max="400" step="5" value="80"></div>
+      <div class="qf"><div class="rv"><label class="l" for="budget">Budget a notte</label><output id="budgetO">Nessun limite</output></div><input type="range" id="budget" min="20" max="400" step="5" value="400"></div>
       <div class="qf"><label class="l" for="zone">Zona o quartiere</label><select id="zone"></select></div>
       <div class="qf"><div class="rv"><label class="l" for="guests">Ospiti</label><output id="guestsO">2</output></div><input type="range" id="guests" min="1" max="8" value="2"></div>
       <div class="qf"><button class="btn" id="qGo" type="button" style="width:100%;min-height:46px;justify-content:center">Cerca</button></div>
@@ -1423,7 +1436,7 @@ function chipRow(el,items,isOn,toggle){
 function buildChips(){
   chipRow($('#profChips'),PROFILES,function(k){return S.profile===k},function(k){S.profile=k;buildChips();render()});
   chipRow($('#prioChips'),PRIOS,function(k){return !!S.prios[k]},function(k){if(S.prios[k])delete S.prios[k];else S.prios[k]=1;buildChips();render()});
-  $('#guests').value=S.guests;$('#guestsO').textContent=S.guests;$('#budget').value=S.budget;$('#budgetO').textContent=S.budget+' €';
+  $('#guests').value=S.guests;$('#guestsO').textContent=S.guests;$('#budget').value=S.budget;$('#budgetO').textContent=S.budget>=400?'Nessun limite':S.budget+' €';
   $('#din').value=S.inD;$('#dout').value=S.outD;$('#din').min=S.minD;$('#dout').min=S.inD;
   var c=S.city?C[S.city]:null;$('#where').value=S.said.city?(c?c.n:(S.unknown||'')):'';$('#near').value=S.near?S.near.label:(S.nearText||'');
   var zs=S.city&&ZONES[S.city]?ZONES[S.city]:[],zsel=$('#zone');
@@ -1568,7 +1581,7 @@ function updFsum(){
   a.push({t:dlab(dn(S.inD))+' - '+dlab(dn(S.outD))});a.push({t:S.guests+(S.guests>1?' ospiti':' ospite')});
   if(S.budget<400)a.push({t:'fino a '+S.budget+' €',k:'budget'});
   if(S.near)a.push({t:'vicino a '+S.near.label,k:'near'});
-  a.push({t:PROFILES[pidx()][1]});
+  if(S.said.profile)a.push({t:PROFILES[pidx()][1]});
   Object.keys(S.prios).forEach(function(k){a.push({t:pname(k),k:'prio:'+k})});
   var el=$('#fsum');
   el.innerHTML='<span class="fl">Cerco in base a</span>'+a.map(function(x){return x.k?'<button class="pill rm" type="button" data-k="'+x.k+'" aria-label="Togli: '+esc(x.t)+'">'+esc(x.t)+' ×</button>':'<span class="pill">'+esc(x.t)+'</span>'}).join('');
@@ -1587,7 +1600,7 @@ function render(){try{setTimeout(s22,0);setTimeout(refreshMatch,0)}catch(e){}
     lastList=[];
     var ask=S.place?(esc(S.place.n)+' ('+esc(S.place.reg)+') è sulla mappa, ma su Giusto non ci sono ancora strutture qui.'):(S.unknown?('Non conosco ancora «'+esc(S.unknown)+'».'):'Scegli una città per iniziare.');
     var nc=S.place?nearestCity(S.place):null;
-    out.innerHTML='<div class="empty"><p>'+ask+'</p>'+(nc&&nc.d<=160?'<p style="margin-top:12px"><button class="btn small ghost" id="goNear" type="button">Vedi '+esc(C[nc.k].n)+' (a circa '+nc.d+' km)</button></p>':'')+'<p class="note">Città con strutture su Giusto: '+Object.keys(C).filter(function(k){return !C[k].ai}).map(function(k){return C[k].n}).join(', ')+'.</p>'+(S.unknown&&SAMPLE?'<p style="margin-top:14px"><button class="btn small" id="aiCity" type="button">Chiedi a Claude strutture a '+esc(S.unknown)+'</button></p><p class="note">Claude le suggerisce dalla sua conoscenza: verifica sempre prima di prenotare.</p>':'')+'</div>';
+    out.innerHTML='<div class="empty"><p>'+ask+'</p>'+(nc&&nc.d<=160?'<p style="margin-top:12px"><button class="btn small ghost" id="goNear" type="button">Vedi '+esc(C[nc.k].n)+' (a circa '+nc.d+' km)</button></p>':'')+'<p class="note">Città con strutture su Giusto: '+Object.keys(C).filter(function(k){return !C[k].ai&&P.some(function(p){return p.city===k&&p.mode==='diretta'})}).map(function(k){return C[k].n}).join(', ')+'. Per le altre mete usa «Cerca su tutto il web».</p>'+(S.unknown&&SAMPLE&&!SITE?'<p style="margin-top:14px"><button class="btn small" id="aiCity" type="button">Chiedi a Claude strutture a '+esc(S.unknown)+'</button></p><p class="note">Claude le suggerisce dalla sua conoscenza: verifica sempre prima di prenotare.</p>':'')+'</div>';
     var b=$('#aiCity');if(b)b.onclick=aiCity;
     var gn=$('#goNear');if(gn)gn.onclick=function(){S.city=nc.k;S.unknown=null;S.place=null;S.zone=null;autoBudget();buildChips();render()};
     return;
@@ -2180,6 +2193,7 @@ function drawMatch(){
   $$('[data-mxsee]',el).forEach(function(x){x.onclick=function(){var id=x.getAttribute('data-mxsee');closeMatch();var c=$('#card-'+id);if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}});
   $$('[data-mxmap]',el).forEach(function(x){x.onclick=function(){var p=byId(x.getAttribute('data-mxmap'));if(!p)return;var u=p.noGeo?s22url({address:p.name+', '+(p.town||''),list:true}):s22url({lat:p.lat,lng:p.lng,zoom:17,list:true});MX.mapOn=true;mapSync(u);var f=$('#mxs22');if(f){f.scrollIntoView({behavior:'smooth',block:'center'})}}});
   $$('[data-q]',el).forEach(function(x){x.onclick=function(){closeMatch();chatSend(x.getAttribute('data-q'))}});
+  var wd=el.querySelector('.mxwc.mxflip');if(wd&&MX.none){var wx=null;wd.ontouchstart=function(e){wx=e.touches[0].clientX};wd.ontouchend=function(e){if(wx==null)return;var dx=e.changedTouches[0].clientX-wx;wx=null;var nW=P.filter(function(p){return p.web&&p.webKey===curKey()}).slice(0,6).length;if(dx<-50&&MX.wi<nW-1){MX.wi++;drawMatch()}else if(dx>50&&MX.wi>0){MX.wi--;drawMatch()}}}
   var d=el.querySelector('.mxdeck');if(d){var sx=null;d.ontouchstart=function(e){sx=e.touches[0].clientX};d.ontouchend=function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(dx<-50&&MX.i<MX.list.length-1){MX.i++;drawMatch()}else if(dx>50&&MX.i>0){MX.i--;drawMatch()}}}
 }
 var COMUNI={},WNAMES=[],WALL=null;
@@ -2205,6 +2219,13 @@ function geoPlace(name,cm){
   fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=it&q='+encodeURIComponent(q)).then(function(r){return r.json()}).then(function(a){
     if(!a||!a[0]||S.unknown!==name)return;S.place={n:name,reg:cm?cm.reg:(S.place&&S.place.reg)||'',lat:+a[0].lat,lng:+a[0].lon};render();refreshMatch();
   }).catch(function(){});
+}
+function goWhere(name){var w=$('#where');w.value=name;w.onchange();MX.force=false;openMatch(true)}
+function buildInsp(){
+  var box=$('#inspR');if(!box)return;var ks=Object.keys(C).filter(function(k){return !C[k].ai});
+  box.innerHTML='<button type="button" class="ic sur" data-sur="1"><span class="ie">🎲</span><b>Sorprendimi</b><small>Una meta a caso</small></button>'+ks.map(function(k,i){var c=C[k];return '<button type="button" class="ic" data-go="'+esc(c.n)+'"><img alt="" src="'+art2(k,i+3,[])+'"><b>'+esc(c.n)+'</b><small>'+esc((c.go&&c.go[0])||'')+'</small></button>'}).join('');
+  $$('[data-go]',box).forEach(function(b){b.onclick=function(){b.classList.add('tap');goWhere(b.getAttribute('data-go'))}});
+  $$('[data-sur]',box).forEach(function(b){b.onclick=function(){b.classList.add('spin');setTimeout(function(){b.classList.remove('spin');$('#where').value='';S.said.city=false;openMatch(true)},450)}});
 }
 function surprise(){
   var ks=Object.keys(C).filter(function(k){return !C[k].ai}),k=ks[Math.floor(Math.random()*ks.length)];
@@ -2493,11 +2514,12 @@ function hostPane(k){
 }
 
 (function init(){
+  setTimeout(buildInsp,0);
   loadU();updAcct();
   (function(){var names={};Object.keys(C).forEach(function(k){names[C[k].n]=1});GAZ.forEach(function(g){names[g.n]=1});Object.keys(ZONES).forEach(function(k){ZONES[k].forEach(function(z){names[zshort(z[0])]=1})});WNAMES=Object.keys(names).sort()})();
   $('#hcity').innerHTML=Object.keys(C).map(function(k){return '<option value="'+k+'">'+esc(C[k].n)+'</option>'}).join('');
   $('#guests').oninput=function(){S.guests=+this.value;$('#guestsO').textContent=this.value;render()};
-  $('#budget').oninput=function(){S.budget=+this.value;$('#budgetO').textContent=this.value+' €';render()};
+  $('#budget').oninput=function(){S.budget=+this.value;S.said.budget=S.budget<400;$('#budgetO').textContent=S.budget>=400?'Nessun limite':this.value+' €';render()};
   $('#din').onchange=function(){if(!this.value)return;S.inD=this.value<S.minD?S.minD:this.value;if(dn(S.outD)<=dn(S.inD))S.outD=iso(dn(S.inD)+2);buildChips();render()};
   $('#dout').onchange=function(){if(!this.value)return;S.outD=dn(this.value)<=dn(S.inD)?iso(dn(S.inD)+1):this.value;buildChips();render()};
   $('#where').onfocus=loadComuni;$('#where').oninput=function(){clearTimeout(wsT);wsT=setTimeout(whereSug,120)};$('#where').onblur=function(){setTimeout(function(){$('#whereSug').hidden=true},150)};$('#where').onchange=function(){var v=this.value.trim();if(!v)return;S.said.city=true;var cm=COMUNI[v]||COMUNI[v.replace(/\s*\([A-Z]{2}\)$/,'')];v=v.replace(/\s*\([A-Z]{2}\)$/,'');var o=parseText(v,true),r={city:o.city,zone:o.zone,place:o.place,unknown:o.unknown};if(!r.city&&!r.place&&cm){r.unknown=cm.n;r.place={n:cm.n,reg:cm.reg}}applyParsed(r,false);if(S.unknown&&(!S.place||typeof S.place.lat!=='number'))geoPlace(S.unknown,cm)};
