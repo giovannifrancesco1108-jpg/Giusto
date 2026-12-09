@@ -2,6 +2,22 @@
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const SYSTEM = "Sei l'assistente di Giusto, un aggregatore di alloggi in Italia. Rispondi sempre in italiano. Segui alla lettera il formato richiesto. Non inventare dati che non ti sono stati forniti; quando proponi strutture reali, indica solo quelle che conosci con certezza.";
 
+async function ogImage(u) {
+  try {
+    const r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; GiustoBot/1.0; +https://giustohome.com)', accept: 'text/html' }, signal: AbortSignal.timeout(2500), redirect: 'follow' });
+    if (!r.ok) return null;
+    const reader = r.body.getReader(); let html = '', n = 0;
+    while (n < 120000) { const { done, value } = await reader.read(); if (done) break; html += new TextDecoder().decode(value); n += value.length; if (/<\/head>/i.test(html)) break; }
+    try { reader.cancel(); } catch {}
+    const m = html.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)(?::secure_url)?["'][^>]*>/i);
+    if (!m) return null;
+    const c = m[0].match(/content=["']([^"']+)["']/i);
+    if (!c) return null;
+    const img = new URL(c[1].replace(/&amp;/g, '&'), u).href;
+    return /^https:\/\//.test(img) ? img : null;
+  } catch { return null; }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -35,15 +51,16 @@ export default {
       const query = String(body.query || '').slice(0, 300).trim();
       if (!query) return Response.json({ error: 'query mancante' }, { status: 400 });
       const req = body.req || {};
-      let results = [];
+      let results = [], images = [];
       try {
         const r = await fetch('https://api.tavily.com/search', {
           method: 'POST',
           headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.TAVILY_API_KEY },
-          body: JSON.stringify({ query, search_depth: 'basic', max_results: 10, include_answer: false })
+          body: JSON.stringify({ query, search_depth: 'basic', max_results: 8, include_answer: false, include_images: true })
         });
         if (!r.ok) return Response.json({ error: r.status === 429 || r.status === 432 ? 'Limite di ricerche raggiunto' : 'Ricerca non disponibile' }, { status: 502 });
         const o = await r.json();
+        images = (o.images || []).map(x => typeof x === 'string' ? x : x && x.url).filter(u => /^https:\/\//.test(u || '')).slice(0, 8);
         results = (o.results || []).map(x => ({ title: String(x.title || '').slice(0, 200), url: String(x.url || ''), content: String(x.content || '').slice(0, 900) })).filter(x => /^https:\/\//.test(x.url));
       } catch { return Response.json({ error: 'Ricerca non disponibile' }, { status: 502 }); }
       if (!results.length) return Response.json({ structures: [], query });
@@ -59,6 +76,10 @@ export default {
         const parsed = a > -1 && b > a ? JSON.parse(t.slice(a, b + 1)) : { structures: [] };
         const okUrls = new Set(results.map(x => x.url));
         const structures = (parsed.structures || []).filter(s => s && s.name && okUrls.has(s.url)).slice(0, 6);
+        await Promise.all(structures.map(async (s, i) => {
+          s.image = await ogImage(s.url);
+          if (!s.image && images[i]) s.image = images[i];
+        }));
         return Response.json({ structures, query });
       } catch {
         return Response.json({ structures: [], query, error: 'lettura dei risultati non riuscita' });

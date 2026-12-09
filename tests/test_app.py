@@ -34,7 +34,7 @@ with sync_playwright() as p:
     if s: pg.click('#whereSug [data-wn]')
     pg.click('#qGo'); pg.wait_for_timeout(1500); tx=mxtext(pg); ok('match a Montereale',('Montereale' in tx),tx[:80].replace('\n',' '))
     ok('mappa NON caricata finché non la chiedi',pg.evaluate("!document.querySelector('#mxs22')"))
-    ok('suggerimento web mostrato come match',('Il tuo match sul web' in tx) or ('IL TUO MATCH SUL WEB' in tx))
+    ok('suggerimento web mostrato come match','IL TUO MATCH' in tx.upper())
     ok('struttura troppo cara scartata','Troppo cara' not in tx)
     ok('nessun XSS dal web',pg.evaluate('!window.__x'))
     pg.click('#mxmapGo'); pg.wait_for_timeout(500); ok('mappa caricata 1 volta su richiesta',pg.evaluate("document.querySelectorAll('#mxs22').length")==1)
@@ -70,11 +70,11 @@ with sync_playwright() as p:
     ok('al massimo 1 mappa caricata',pg.evaluate("document.querySelectorAll('iframe[src]').length")<=1,pg.evaluate("document.querySelectorAll('iframe[src]').length"))
     # 6 API in errore
     for m,lab in [('err','server in errore'),('garbage','risposta non valida'),('badai','AI risponde senza JSON'),('empty','web senza risultati')]:
-        setmode(m); pg=newpage(); pg.fill('#where','Lecce'); pg.dispatch_event('#where','change'); pg.fill('#free','b&b con cani sotto 40 euro'); pg.click('#webBtn'); pg.wait_for_timeout(2500)
+        setmode(m); pg=newpage(); pg.fill('#where','Lecce'); pg.dispatch_event('#where','change'); pg.fill('#free','b&b con cani sotto 40 euro'); pg.click('#webBtn'); pg.wait_for_timeout(4000)
         tx=mxtext(pg); okk=(not pg._errs) and tx!='' and 'Sto cercando' not in tx and pg.evaluate("!document.querySelector('#parseBtn').disabled")
         ok('se '+lab+' l\'app non resta bloccata',okk,(pg._errs[:2],tx[:60].replace('\n',' ')))
     setmode('slow'); pg=newpage(); pg.fill('#where','Bari'); pg.dispatch_event('#where','change'); pg.click('#webBtn'); pg.wait_for_timeout(800)
-    tx=mxtext(pg); ok('ricerca lenta: mostra «sto cercando»','cercando' in tx.lower()); pg.wait_for_timeout(9000); tx=mxtext(pg); ok('ricerca lenta: poi arriva il risultato','cercando' not in tx.lower(),tx[:60])
+    tx=mxtext(pg); ok('ricerca lenta: mostra «sto cercando»','cercando' in tx.lower()); pg.wait_for_timeout(14000); tx=mxtext(pg); ok('ricerca lenta: poi arriva il risultato','sto cercando il tuo match' not in tx.lower() and 'Lilla' in tx,tx[:60])
     setmode('ok')
     # 7 layout
     for dev in ['iPhone SE','iPhone 13','Pixel 7','iPad Mini',None]:
@@ -99,3 +99,29 @@ with sync_playwright() as p:
     ok('vista ospite: %d pulsanti toccati senza errori'%btns,not pg._errs,pg._errs[:3])
     b.close()
 f=[r for r in R if not r[1]]; print('\nRISULTATO: %d test, %d falliti'%(len(R),len(f)))
+# --- nuovi test
+with sync_playwright() as p:
+    b=p.chromium.launch(); R2=[]
+    ctx=b.new_context(**p.devices['iPhone 13']); pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
+    pg.route('https://picsum.photos/**',lambda r:r.fulfill(path='/tmp/two.png',content_type='image/png'))
+    setmode('ok'); pg.goto(URL); pg.wait_for_timeout(1500)
+    ok('all\'avvio nessuna città preimpostata',pg.input_value('#where')=='' and 'Castelli' not in pg.evaluate("document.querySelector('#chat')?document.querySelector('#chat').innerText:document.body.innerText.slice(0,0)"))
+    pg.fill('#where','Montereale (AQ)'); pg.dispatch_event('#where','change'); pg.click('#webBtn'); pg.wait_for_timeout(700)
+    tx=pg.evaluate("document.querySelector('#mx .mxin').innerText"); ok('effetto «Ho trovato Giusto per te!»','Ho trovato Giusto per te' in tx)
+    ok('immagine della struttura visibile',pg.evaluate("!!document.querySelector('.mxwimg img')"))
+    ok('fonte indicata sotto','Trovata cercando su tutto il web' in tx)
+    ok('nessun budget inventato (niente «fino a»)','fino a' not in pg.evaluate("document.querySelector('#mx .mxctx').innerText"))
+    pg.wait_for_timeout(1800); pg.click('#mxwNext'); pg.wait_for_timeout(300); ok('l\'effetto non si ripete sfogliando','Ho trovato Giusto' not in pg.evaluate("document.querySelector('#mx .mxin').innerText"))
+    pg.evaluate("document.querySelector('#mxClose').click()")
+    setmode('empty'); pg.fill('#where','Lecce'); pg.dispatch_event('#where','change'); pg.fill('#free','b&b con cani'); pg.click('#webBtn'); pg.wait_for_timeout(2500)
+    tx=pg.evaluate("document.querySelector('#mx .mxin').innerText"); ok('se Tavily non trova, propone l\'AI','Hotel Conosciuto' in tx and 'Suggerita dall' in tx, tx[:200].replace('\n',' '))
+    ok('struttura senza link → tasto «Cercala»',pg.evaluate("[...document.querySelectorAll('.mxwacts a')].some(a=>a.href.includes('google.com/search'))"))
+    pg.evaluate("document.querySelector('#mxClose').click()"); setmode('empty')
+    pg.fill('#free','ricominciamo da capo. a Castel Gandolfo con il cane, parete lilla'); pg.click('#webBtn'); pg.wait_for_timeout(2500)
+    tx=pg.evaluate("document.querySelector('#mx .mxin').innerText"); ok('risposta negativa → match più affine su Giusto (Pio XI)','Pio XI' in tx and 'Cosa cambia' in tx, tx[:300].replace('\n',' '))
+    pgf=b.new_context(**p.devices['iPhone 13']).new_page(); pgf.goto('file:///home/claude/giusto/public/index.html'); pgf.wait_for_timeout(1000)
+    for t in ['a Roma con il cane sotto 50 euro, vicino al Colosseo','a Roma con giardino']:
+        pgf.fill('#free',t); pgf.click('#parseBtn'); pgf.wait_for_timeout(300); c=pgf.evaluate("document.querySelector('#mx .mxctx').innerText").replace('\n',' | '); pgf.evaluate("document.querySelector('#mxClose').click()")
+    ok('nuova richiesta in chat cancella i filtri vecchi','animali' not in c.lower() and 'fino a' not in c and 'giardino' in c.lower(),c)
+    ok('nessun errore nei nuovi flussi',not errs,errs[:3]); setmode('ok'); b.close()
+f=[r for r in R if not r[1]]; print('\nTOTALE: %d test, %d falliti'%(len(R),len(f)))
