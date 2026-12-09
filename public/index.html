@@ -509,6 +509,34 @@ body.mxon{overflow:hidden}
 .mxs{font-size:14px;color:var(--mute);margin:6px 0 10px}
 #mxs22{width:100%;height:480px;border:0;border-radius:18px;background:var(--panel2);display:block}
 .mxq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.mxq span{font-weight:700;font-size:14px}
+
+.twobtn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.twobtn .btn{flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;min-height:64px;padding:10px 14px;line-height:1.2;width:100%}
+.twobtn .btn b{font-size:16px}.twobtn .btn small{font-size:12px;font-weight:500;opacity:.85;margin-top:3px}
+.twobtn .webb{background:#FF8A4C;border-color:#FF8A4C;color:#fff}
+.twobtn .webb:hover{background:#f07a3a}
+@media(max-width:520px){.twobtn{grid-template-columns:1fr}}
+.mxgood{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;background:rgba(48,184,152,.12);border:1px solid rgba(48,184,152,.4);margin-bottom:6px}
+.mxgood b{font-size:17px}.mxgood span{font-size:14px;opacity:.8}.mxgood .btn{align-self:flex-start}
+.mxwb{display:flex;flex-direction:column;gap:6px;flex:none}
+.mxload{display:flex;align-items:center;gap:6px;margin-top:14px}.mxload p{margin:0 0 0 6px;font-size:14px}
+.mxload span{width:8px;height:8px;border-radius:50%;background:#30B898;animation:mxb 1s infinite ease-in-out}
+.mxload span:nth-child(2){animation-delay:.15s}.mxload span:nth-child(3){animation-delay:.3s}
+@keyframes mxb{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+.mxwc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:8px;box-shadow:0 10px 30px rgba(22,50,77,.10);animation:mxin .35s ease}
+@keyframes mxin{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.mxwc h3{font-size:22px;line-height:1.2;margin:8px 0 4px}
+.mxbadge{display:inline-block;background:#F6B94D;color:#16324D;font-weight:700;font-size:12px;border-radius:999px;padding:4px 10px}
+.mxwsub{margin:0;color:var(--mute);font-size:14px}
+.mxwwhy{margin-top:14px;background:rgba(48,184,152,.10);border-radius:14px;padding:12px 14px}
+.mxwwhy b{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#1f8f75}.mxwwhy p{margin:6px 0 0;font-size:16px;line-height:1.45}
+.mxwmiss{font-size:14px!important;color:var(--mute)}.mxwmiss b{text-transform:none;letter-spacing:0;color:#d9692f}
+.mxwacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.mxwacts .btn{justify-content:center;min-height:46px}
+.mxsrc{margin:12px 0 0;font-size:12px;color:var(--mute)}
+.mxwait{text-align:center}.mxwait .mxload{justify-content:center;margin:4px 0}
+.mxwhyg{margin-top:14px;border:1px dashed var(--line2,#ccd);border-radius:14px;padding:10px 14px}
+.mxwhyg summary{cursor:pointer;font-weight:700}.mxwhyg ul{margin:8px 0 6px 18px;padding:0;color:var(--mute)}.mxwhyg li{margin:4px 0}
 </style>
 <div id="mx" hidden role="dialog" aria-modal="true" aria-label="Il tuo match"><div class="mxin"></div></div>
 <div class="bar"><div class="wrap">
@@ -577,7 +605,8 @@ body.mxon{overflow:hidden}
     <div class="findtop">
       <div class="box"><label class="l" for="free" style="margin-top:0">Affina con l'AI: scrivi cosa cerchi, anche se è strano</label>
         <textarea id="free" placeholder="Es. Io e il mio bassotto Bobby, a meno di 50 € a notte, con una parete lilla, vicino alla stazione"></textarea></div>
-      <div class="sendcol"><button class="micb" id="micBtn" type="button" aria-pressed="false" aria-label="Parla invece di scrivere" title="Parla invece di scrivere"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Parla</span></button><button class="btn" id="parseBtn" type="button">Invia</button></div>
+      <div class="sendcol"><button class="micb" id="micBtn" type="button" aria-pressed="false" aria-label="Parla invece di scrivere" title="Parla invece di scrivere"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Parla</span></button></div>
+      <div class="twobtn"><button class="btn" id="parseBtn" type="button"><b>Cerca su Giusto</b><small>per le richieste normali</small></button><button class="btn webb" id="webBtn" type="button"><b>Cerca su tutto il web</b><small>per le richieste particolari: tutti i siti e i portali</small></button></div>
     </div>
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn ghost small" id="ttsBtn" type="button" aria-pressed="false" hidden>Leggi le risposte ad alta voce</button><div class="state" id="parseState" aria-live="polite" style="margin:0"></div><div class="state" id="xstat" aria-live="polite" style="margin:0"></div><button class="btn ghost small" id="xbtn" type="button" hidden>Aggiorna le spiegazioni</button><button class="btn small" id="aiWeb" type="button" hidden>Cerca sul web con l'AI</button></div>
   </div>
@@ -1886,14 +1915,14 @@ var xctl=null;
 function explainAll(){
   if(!SAMPLE||!lastList.length)return;
   var key=curKey(),st=$('#xstat');
-  if(xctl)xctl.abort();xctl=new AbortController();st.textContent='Claude sta scrivendo le spiegazioni…';
+  if(xctl)xctl.abort();xctl=new AbortController();st.textContent=(SITE?'L\'AI':'Claude')+' sta scrivendo le spiegazioni…';
   var pl=PROFILES[pidx()],n=nights(),city=C[S.city];
   var items=lastList.map(function(x){var p=x.p,s=x.s;return {id:p.id,nome:p.name,tipo:p.type,distanza_dal_centro_km:Math.round(km(p,city)*10)/10,prezzo_a_notte:s.gp,totale_soggiorno:s.gp*n,compatibilita_su_100:s.c,priorita_rispettate:s.hit.map(pname),priorita_mancanti:s.miss.map(pname),recensioni_per_il_profilo:s.sim.ok?{media:s.sim.m,numero:s.sim.n}:'dati insufficienti',media_generale_dimostrativa:p.gen,capienza:p.cap,occupata_nelle_date:s.busy}});
   var said=CH.filter(function(m){return m.r==='u'}).map(function(m){return m.t}).join(' | ');
   SAMPLE.json('Sei l\'assistente di Giusto. Per ciascuna struttura scrivi in italiano 2 o 3 frasi che spiegano perché è adatta a questo viaggiatore. Se la compatibilità è sotto 75 o mancano priorità, di\' con onestà perché è meno adatta e cosa cambia rispetto a ciò che cerca. Usa le cose che il viaggiatore ha detto e SOLO i dati forniti: non inventare servizi, distanze o recensioni. Tono caldo e concreto, niente elenchi. Rispondi SOLO con un oggetto JSON che ha per chiavi gli id e per valori il testo.\nViaggiatore ('+pl[1]+', '+S.guests+' ospiti, budget '+S.budget+' €, città '+city.n+'). Ha detto: '+(said||'(niente di particolare)')+'\nStrutture: '+JSON.stringify(items),{signal:xctl.signal,modelTier:'quick',cache:false})
   .then(function(o){
     AIX={key:key,t:{}};items.forEach(function(i){if(typeof o[i.id]==='string')AIX.t[i.id]=o[i.id]});
-    st.textContent='Spiegazioni scritte da Claude in base a ciò che hai detto.';
+    st.textContent='Spiegazioni scritte '+(SITE?'dall\'AI di Giusto':'da Claude')+' in base a ciò che hai detto.';
     if(key===curKey())render();
   })
   .catch(function(e){if(e&&e.code==='cancelled')return;st.textContent=aiMsg(e)+' Mostro le spiegazioni standard.'});
@@ -2048,13 +2077,23 @@ function mxCard(x){
    '<div class="mxa"><button class="btn" type="button" data-mxbook="'+p.id+'">Richiedi e prenota</button><button class="btn ghost" type="button" data-mxsee="'+p.id+'">Dettagli</button></div></div></article>';
 }
 function mxWeb(){
-  var web=P.filter(function(p){return p.web&&p.webKey===curKey()}).slice(0,6);
-  var reasons=whyNot();
-  var hh='<div class="mxnone"><p class="mxk">Su Giusto, per ora, no</p><h3>Non ho trovato una struttura iscritta che faccia davvero al caso tuo.</h3><ul>'+reasons.map(function(r){return '<li>'+esc(r.charAt(0).toUpperCase()+r.slice(1))+'.</li>'}).join('')+'</ul>';
-  if(web.length){hh+='<p class="mxk" style="margin-top:14px">Ho cercato sul web</p>'+web.map(function(p){return '<div class="mxweb"><div><b>'+esc(p.name)+'</b> <small>'+esc(p.type)+(p.price?' · circa '+p.price+' € a notte':'')+(p.url?' · '+esc(p.url.replace(/^https:\/\/(www\.)?/,'').split('/')[0]):'')+'</small><p><b class="mxwhy">Perché te la propongo:</b> '+esc(p.aiWhy||'risponde alla tua richiesta.')+(p.aiMiss?' <i>Da sapere: '+esc(p.aiMiss)+'</i>':'')+'</p></div><div class="mxwb">'+(p.url?'<a class="btn small" target="_blank" rel="noopener" href="'+esc(p.url)+'">Apri la scheda</a>':'')+'<button class="btn small ghost" type="button" data-mxmap="'+p.id+'">Prezzi sulla mappa</button></div></div>'}).join('')}
-  else if(MX.webRun===curKey()&&MX.webDone!==curKey())hh+='<div class="mxload"><span></span><span></span><span></span><p>Sto cercando su tutto il web le strutture che rispondono alla tua richiesta…</p></div>';else if(MX.webDone===curKey())hh+='<p class="mxs" style="margin-top:14px">Sul web non ho trovato strutture che rispondono a tutta la richiesta: guarda la mappa qui sotto, con prezzi e disponibilità aggiornati.</p>';
-  hh+='<p class="mxk" style="margin-top:14px">Sulle altre piattaforme</p><p class="mxs">Qui sotto la mappa di Booking, Expedia e degli altri portali, già filtrata con '+esc((S.city&&C[S.city]?C[S.city].n:S.unknown)||'la tua zona')+', le tue date, '+S.guests+(S.guests===1?' ospite':' ospiti')+', fino a '+S.budget+' € a notte. Tocca «Prezzi sulla mappa» su una struttura per vederla lì. Criteri come '+esc(Object.keys(S.prios||{}).map(pname).concat(S.extra||[]).join(', ')||'i tuoi requisiti')+' controllali nella scheda prima di prenotare: lì paghi la commissione del portale.</p>'+
-    '<iframe id="mxs22" title="Alloggi sulle altre piattaforme" loading="lazy" src="'+esc(s22url({list:true}))+'"></iframe>';
+  var key=curKey(),web=P.filter(function(p){return p.web&&p.webKey===key}).slice(0,6),reasons=whyNot(),gl=MX.force?pertinent():[];
+  var place=esc((S.zone?zshort(S.zone)+', ':'')+((S.city&&C[S.city]?C[S.city].n:S.unknown)||'la tua zona'));
+  var loading=MX.webRun===key&&MX.webDone!==key,hh='<div class="mxnone">';
+  if(gl.length)hh+='<div class="mxgood"><b>Buone notizie: su Giusto ci '+(gl.length>1?'sono '+gl.length+' strutture adatte':'è una struttura adatta')+'</b><span>Prenoti senza le commissioni dei portali.</span><button class="btn small" type="button" id="mxToG">Vedi i match su Giusto</button></div>';
+  if(web.length){
+    MX.wi=Math.min(MX.wi||0,web.length-1);var p=web[MX.wi],dom=p.url?p.url.replace(/^https:\/\/(www\.)?/,'').split('/')[0]:'';
+    hh+='<p class="mxk">Il tuo match sul web</p><div class="mxwc"><div class="mxwtop"><span class="mxbadge">'+(MX.wi===0?'Il più vicino a ciò che chiedi':'Alternativa '+(MX.wi+1))+'</span><h3>'+esc(p.name)+'</h3><p class="mxwsub">'+esc(p.type)+' · '+place+(p.price?' · circa '+p.price+' € a notte':'')+'</p></div>'+
+      '<div class="mxwwhy"><b>Perché è il tuo match</b><p>'+esc(p.aiWhy||'Risponde ai punti principali della tua richiesta.')+'</p>'+(p.aiMiss?'<p class="mxwmiss"><b>Da controllare:</b> '+esc(p.aiMiss)+'</p>':'')+'</div>'+
+      '<div class="mxwacts">'+(p.url?'<a class="btn" target="_blank" rel="noopener" href="'+esc(p.url)+'">Apri la scheda</a>':'')+'<button class="btn ghost" type="button" data-mxmap="'+p.id+'">Prezzi sulla mappa</button></div>'+
+      '<p class="mxsrc">'+(SITE?'Trovata con una ricerca su tutto il web (Tavily)':'Suggerita da Claude')+(dom?' · fonte: '+esc(dom):'')+'. Prezzo e disponibilità si confermano sulla scheda.</p></div>'+
+      (web.length>1?'<div class="mxnav"><button class="btn ghost small" type="button" id="mxwPrev"'+(MX.wi?'':' disabled')+'>‹ Precedente</button><span>'+(MX.wi+1)+' di '+web.length+'</span><button class="btn ghost small" type="button" id="mxwNext"'+(MX.wi<web.length-1?'':' disabled')+'>Prossimo ›</button></div>':'');
+  }else if(loading)hh+='<div class="mxwc mxwait"><div class="mxload"><span></span><span></span><span></span></div><h3>Sto cercando il tuo match su tutto il web…</h3><p class="mxs">Leggo siti, portali e pagine delle strutture per trovare chi ha davvero quello che chiedi.</p></div>';
+  else if(MX.webDone===key)hh+='<div class="mxwc"><h3>Nessuna struttura risponde a tutto, nemmeno sul web.</h3><p class="mxs">Succede con le richieste molto particolari. Qui sotto trovi la mappa dei portali già filtrata, oppure allarga la ricerca.</p></div>';
+  if(!gl.length)hh+='<details class="mxwhyg" open><summary>'+(MX.force?'Su Giusto non c\'è una struttura che risponde a tutto':'Perché non l\'hai trovata su Giusto')+'</summary><ul>'+reasons.map(function(r){return '<li>'+esc(r.charAt(0).toUpperCase()+r.slice(1))+'.</li>'}).join('')+'</ul><p class="mxs">Giusto mostra solo strutture iscritte che rispondono davvero alla tua richiesta: quando non ce ne sono, te lo dice e cerca fuori.</p></details>';
+  var crit=Object.keys(S.prios||{}).map(pname).concat(S.extra||[]);
+  hh+='<p class="mxk" style="margin-top:18px">Confronta i prezzi sui portali</p><p class="mxs">Mappa di Stay22 con le offerte di Booking, Expedia e altri, filtrata con '+place+', le tue date, '+S.guests+(S.guests===1?' ospite':' ospiti')+(S.budget<400?' e fino a '+S.budget+' € a notte':'')+'.'+(crit.length?' Controlla nella scheda che abbia: '+esc(crit.join(', '))+'.':'')+' Lì prenoti con la commissione del portale.</p>'+
+    '<iframe id="mxs22" title="Offerte dei portali (Stay22)" loading="lazy" src="'+esc(s22url({list:true}))+'"></iframe>';
   var q=[],sf=shortfall();if(sf.f){if(sf.f.near)q.push('Lascia perdere la distanza da '+S.near.label);if(sf.f.minp)q.push('Alza il budget a '+(Math.ceil(sf.f.minp/5)*5)+' euro a notte');(sf.f.prios||[]).forEach(function(k){q.push('Non mi serve '+pname(k))})}
   if(q.length)hh+='<div class="mxq"><span>Oppure allarga la ricerca su Giusto:</span>'+q.map(function(x){return '<button class="chip" type="button" data-q="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>';
   return hh+'</div>';
@@ -2065,8 +2104,10 @@ function drawMatch(){
   if(!MX.none){MX.i=Math.min(MX.i,L.length-1);
     body='<div class="mxdeck">'+mxCard(L[MX.i])+'</div>'+(L.length>1?'<div class="mxnav"><button class="btn ghost small" type="button" id="mxPrev"'+(MX.i?'':' disabled')+'>‹ Precedente</button><span>'+(MX.i+1)+' di '+L.length+'</span><button class="btn ghost small" type="button" id="mxNext"'+(MX.i<L.length-1?'':' disabled')+'>Prossimo ›</button></div>':'');}
   else body=mxWeb();
-  el.querySelector('.mxin').innerHTML='<div class="mxh"><div><p class="mxk">'+(MX.none?'Nessun match su Giusto':'Il tuo match')+'</p><div class="mxctx">'+ctxChips()+'</div></div><button class="mxx" type="button" id="mxClose" aria-label="Chiudi">✕</button></div>'+body+
+  el.querySelector('.mxin').innerHTML='<div class="mxh"><div><p class="mxk">'+(MX.force?'Ricerca su tutto il web':(MX.none?'Nessun match su Giusto':'Il tuo match'))+'</p><div class="mxctx">'+ctxChips()+'</div></div><button class="mxx" type="button" id="mxClose" aria-label="Chiudi">✕</button></div>'+body+
     '<div class="mxf"><button class="linkb" type="button" id="mxAll">Vedi tutti i risultati e la mappa</button><button class="linkb" type="button" id="mxEdit">Cambia la richiesta</button></div>';
+  var wp=$('#mxwPrev'),wn=$('#mxwNext');if(wp)wp.onclick=function(){MX.wi--;drawMatch()};if(wn)wn.onclick=function(){MX.wi++;drawMatch()};
+  var tg=$('#mxToG');if(tg)tg.onclick=function(){MX.force=false;openMatch(true)};
   $('#mxClose').onclick=closeMatch;el.onclick=function(e){if(e.target===el)closeMatch()};
   $('#mxAll').onclick=function(){closeMatch();goResults()};
   $('#mxEdit').onclick=function(){closeMatch();$('#free').focus();$('#cerca').scrollIntoView({behavior:'smooth',block:'start'})};
@@ -2079,13 +2120,13 @@ function drawMatch(){
 }
 function openMatch(fresh){
   if(!S.city&&!S.unknown){goResults();return}
-  var L=pertinent();MX.list=L;MX.none=!L.length;if(fresh)MX.i=0;MX.key=curKey();MX.open=true;
+  var L=pertinent();MX.list=L;MX.none=!L.length||!!MX.force;if(fresh){MX.i=0;MX.wi=0}MX.key=curKey();MX.open=true;
   var tw=$('#tuttoweb');if(tw)tw.hidden=!MX.none;
   if(MX.none&&SAMPLE&&MX.webRun!==curKey()){MX.webRun=curKey();if(SITE)aiWeb();else if(S.city&&C[S.city]&&!C[S.city].ai)aiWeb();else if(S.unknown)aiCity()}
   var el=$('#mx');el.hidden=false;document.body.classList.add('mxon');drawMatch();
   var m=el.querySelector('.mxin');if(m)m.scrollTop=0;
 }
-function refreshMatch(){if(!MX.open)return;var L=pertinent();if(L.length&&!MX.none){MX.list=L;drawMatch();return}if(MX.none&&!L.length){drawMatch();return}MX.list=L;MX.none=!L.length;MX.i=0;drawMatch()}
+function refreshMatch(){if(!MX.open)return;var L=pertinent();if(MX.force){MX.none=true;drawMatch();return}if(L.length&&!MX.none){MX.list=L;drawMatch();return}if(MX.none&&!L.length){drawMatch();return}MX.list=L;MX.none=!L.length;MX.i=0;drawMatch()}
 function closeMatch(){MX.open=false;var el=$('#mx');if(el)el.hidden=true;document.body.classList.remove('mxon')}
 
 /* ---------- host ---------- */
@@ -2361,7 +2402,8 @@ function hostPane(k){
   $('#where').onchange=function(){var v=this.value.trim();if(!v)return;var o=parseText(v,true),r={city:o.city,zone:o.zone,place:o.place,unknown:o.unknown};applyParsed(r,false)};
   $('#zone').onchange=function(){S.zone=this.value||null;render()};
   $('#showBusy').onchange=function(){S.showBusy=this.checked;render()};
-  $('#parseBtn').onclick=function(){chatSend()};var qg=$('#qGo');if(qg)qg.onclick=function(){var w=$('#where');if(w&&w.onchange)w.onchange();openMatch(true)};
+  $('#parseBtn').onclick=function(){MX.force=false;chatSend()};
+  $('#webBtn').onclick=function(){MX.force=true;MX.webRun=null;if($('#free').value.trim())chatSend();else openMatch(true)};var qg=$('#qGo');if(qg)qg.onclick=function(){var w=$('#where');if(w&&w.onchange)w.onchange();openMatch(true)};
   $('#xbtn').onclick=explainAll;
   $('#free').onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();chatSend()}};
   $('#rsel').onchange=function(){rselTouched=true;renderReviews()};
@@ -2387,8 +2429,9 @@ function hostPane(k){
   $$('#lmTog button').forEach(function(b){b.onclick=function(){setLm(b.getAttribute('data-lm'))}});
   window.addEventListener('popstate',function(){var v=location.hash==='#host'?'host':'ospite';if(v!==curMode){animOK=false;rawView(v,false);animOK=true;window.scrollTo(0,0)}});
   function onAI(s){
+    if(SITE)document.querySelectorAll('#xstat').forEach(function(x){x.textContent=x.textContent.replace(/Claude/g,'l\'AI di Giusto')});
     if(!s)return;SAMPLE=s;
-    $('#aiList').hidden=false;$('#aiList').onclick=aiList;var aw=$('#aiWeb');if(aw){aw.hidden=false;aw.onclick=aiWeb}
+    $('#aiList').hidden=false;$('#aiList').onclick=aiList;var aw=$('#aiWeb');if(aw){aw.hidden=true;aw.onclick=aiWeb}
     if(SAMPLE.limits)SAMPLE.limits().then(function(l){IMGOK=!!(l&&l.images);$('#edAiCrop').hidden=!IMGOK}).catch(function(){});
     if(!S.city)render();else{explainAll();updX()}
   }
