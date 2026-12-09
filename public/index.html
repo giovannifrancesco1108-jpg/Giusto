@@ -535,7 +535,7 @@ body.mxon{overflow:hidden}
     <path d="M0 470 C200 440 340 470 520 458 C720 444 860 480 1200 452 L1200 520 L0 520Z" style="fill:var(--acc2)" opacity=".85"/>
   </svg>
   <div class="in">
-    <p class="eyebrow">ITALIA · DEMO</p>
+    <p class="eyebrow">ITALIA</p>
     <h1>Un weekend che ti somiglia.</h1>
     <p class="lead">Scrivi dove vuoi andare e con chi. Giusto trova strutture reali adatte a te e ti mostra dove costa meno.</p>
     <div class="cta"><a class="btn" href="#cerca">Inizia a cercare</a><button class="linkbtn" type="button" id="doorH">Hai una struttura? Passa a host</button></div>
@@ -594,7 +594,7 @@ body.mxon{overflow:hidden}
       </div>
     </aside>
   </div>
-  <p class="note" id="demoNote">Demo: le strutture esistono davvero, ma prezzi, punteggi, recensioni, disponibilità e adesione a Giusto sono simulati. Non vengono effettuate prenotazioni né addebiti. Il pagamento con Stripe è simulato in demo. <button class="linkb" type="button" data-terms="rank">Come ordiniamo i risultati</button></p>
+  <p class="note" id="demoNote">Le strutture su Giusto hanno l'etichetta verde; le altre sono trovate sul web e si prenotano sulla loro scheda. Il pagamento online con Stripe si attiva con il lancio: oggi nessun addebito. <button class="linkb" type="button" data-terms="rank">Come ordiniamo i risultati</button></p>
 </section>
 
 <section class="s" id="tuttoweb" hidden>
@@ -730,7 +730,7 @@ body.mxon{overflow:hidden}
 
   <section class="hp" id="hp-add">
     <div class="sh"><p class="eyebrow">ENTRA IN GIUSTO</p><h2>Aggiungi la tua struttura.</h2>
-      <p>Pubblicare è gratis. Carichi le foto, le ritagli e l'AI scrive l'annuncio per te. In questa demo la struttura compare subito nella ricerca degli ospiti.</p></div>
+      <p>Pubblicare è gratis. Carichi le foto, le ritagli e l'AI scrive l'annuncio per te. La struttura compare subito nella ricerca degli ospiti.</p></div>
     <div class="grid2" style="grid-template-columns:minmax(0,7fr) minmax(0,5fr)">
       <div class="panel">
         <label class="l" style="margin-top:0">Come vuoi partecipare</label>
@@ -786,7 +786,7 @@ body.mxon{overflow:hidden}
         <div class="state" id="hCinState" aria-live="polite"></div>
         <label class="switch"><input type="checkbox" id="hLegal"><span>Dichiaro che la struttura è in regola: CIN esposto nell'annuncio, comunicazione o SCIA al Comune, Alloggiati Web, imposta di soggiorno e requisiti di sicurezza.</span></label>
         <label class="switch"><input type="checkbox" id="hTerms"><span>Ho letto i <a href="#" data-terms="host">Termini per gli host</a> e l'<a href="#" data-terms="privacy">Informativa privacy</a>.</span></label>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn" id="hAdd" type="button">Aggiungi alla demo</button></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><button class="btn" id="hAdd" type="button">Pubblica la struttura</button></div>
         <div class="state" id="hState" aria-live="polite"></div>
       </div>
       <div class="panel">
@@ -801,7 +801,7 @@ body.mxon{overflow:hidden}
 
   <section class="hp" id="hp-req">
     <div class="sh"><p class="eyebrow">RICHIESTE</p><h2>Le richieste degli ospiti.</h2>
-      <p>Vedi subito date, ospiti e totale. Nome e contatti dell'ospite compaiono dopo il pagamento con Stripe. Il Pro (5%) non sblocca i contatti prima del pagamento. In demo le richieste sono quelle che fai tu dalla vista ospite.</p></div>
+      <p>Vedi subito date, ospiti e totale. Nome e contatti dell'ospite compaiono dopo il pagamento con Stripe. Il Pro (5%) non sblocca i contatti prima del pagamento.</p></div>
     <div id="reqList"></div>
   </section>
 
@@ -812,7 +812,7 @@ body.mxon{overflow:hidden}
       <label class="l" for="adSel" style="margin-top:0">Struttura da sponsorizzare</label><select id="adSel"></select>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="adBtn" type="button">Attiva la sponsorizzazione</button></div>
       <div class="state" id="adState" aria-live="polite"></div>
-      <p class="note">In demo è gratis. In produzione aggiungi dall'1% al 2% alla commissione sulle prenotazioni: più alzi, più sali, sempre con l'etichetta «Sponsorizzato». Altri inserzionisti, come ristoranti ed esperienze, potranno avere spazi etichettati nella guida di zona.</p>
+      <p class="note">Si attiva con il lancio: aggiungi dall'1% al 2% alla commissione sulle prenotazioni: più alzi, più sali, sempre con l'etichetta «Sponsorizzato». Altri inserzionisti, come ristoranti ed esperienze, potranno avere spazi etichettati nella guida di zona.</p>
     </div>
   </section>
 
@@ -820,7 +820,7 @@ body.mxon{overflow:hidden}
     <div class="sh"><p class="eyebrow">PAGAMENTI E REGOLE</p><h2>Come si paga e cosa serve per essere in regola.</h2>
       <p>L'ospite chiede, la struttura conferma, l'ospite paga con carta su Giusto tramite Stripe Connect: il denaro va alla struttura e Giusto trattiene la commissione in automatico. Giusto resta solo aggregatore.</p></div>
     <div class="adv">
-      <div class="panel"><span class="tag" id="stTag">STRIPE: CONFIGURATO · DEMO SIMULATA</span><h3>Stato del collegamento</h3><p id="stText">In questa demo il pagamento è simulato: nessun addebito. Per attivarlo servono un account Stripe con Connect (lo stesso già usato sul sito pioxigarden.com), la chiave pubblicabile in questa pagina e un piccolo servizio sul server che crea il pagamento, per esempio un Worker su Cloudflare. La chiave segreta non va mai messa in una pagina.</p></div>
+      <div class="panel"><span class="tag" id="stTag">STRIPE: CONFIGURATO</span><h3>Stato del collegamento</h3><p id="stText">Il pagamento online si attiva con il lancio: oggi nessun addebito. Per attivarlo servono un account Stripe con Connect (lo stesso già usato sul sito pioxigarden.com), la chiave pubblicabile in questa pagina e un piccolo servizio sul server che crea il pagamento, per esempio un Worker su Cloudflare. La chiave segreta non va mai messa in una pagina.</p></div>
       <div class="panel"><span class="tag">COME FUNZIONA</span><h3>Richiesta, conferma, pagamento</h3><p>1. L'ospite invia la richiesta. 2. La struttura conferma. 3. L'ospite paga su Giusto: la commissione (7% con Start, 5% con il Pro, 4% con il Business, almeno 3 € netti) resta a Giusto, il resto va alla struttura. 4. Solo dopo il pagamento compaiono nome e contatti. Così la commissione non si aggira.</p></div>
       <div class="panel"><span class="tag">RESTA ALLA STRUTTURA</span><h3>Rimborsi e contestazioni</h3><p>Il contratto di soggiorno è tra struttura e ospite. Rimborsi, cancellazioni e imposta di soggiorno sono a carico della struttura. Giusto, che interviene nel pagamento, applica la ritenuta del 21% sulle locazioni brevi dei privati e comunica i dati al Fisco (con il commercialista Marco Baldi).</p></div>
     </div>
@@ -874,7 +874,7 @@ body.mxon{overflow:hidden}
           <button class="btn small ghost" id="aiList" type="button" hidden>Scrivi con Claude</button>
         </div>
         <div class="state" id="listState" aria-live="polite"></div>
-        <p class="note">In demo i campi sono precompilati con Pio XI.</p>
+        <p class="note">Esempio precompilato con Pio XI.</p>
       </div>
       <div class="listing" id="listing" aria-live="polite"></div>
     </div>
@@ -916,7 +916,7 @@ body.mxon{overflow:hidden}
 </div>
 
 <footer>
-  <span>Giusto è un nome provvisorio. Questa è una demo: le strutture esistono ma prezzi, punteggi, recensioni, disponibilità e adesione sono simulati. Le strutture elencate non sono partner di Giusto. Il pagamento con Stripe è simulato in demo.</span>
+  <span><span id="ftSim">Le strutture trovate sul web non sono partner di Giusto: prezzo e disponibilità si verificano sulla loro scheda.</span> Il pagamento online con Stripe si attiva con il lancio: oggi nessun addebito.</span>
   <span>I ricavi (commissione 7%, Pro 17,90 € al mese o 159 € all'anno al 5%, Business 34,99 € al mese o 299 € all'anno al 4%, almeno 3 € netti a prenotazione, sponsorizzazioni, 12% una tantum sugli affitti 1–6 mesi a carico dell'host) sono da verificare nel pilota. I dati dell'account restano solo nel tuo browser.</span>
   <span class="flinks"><button class="linkb" type="button" data-terms="guest">Termini per gli ospiti</button><button class="linkb" type="button" data-terms="host">Termini per gli host</button><button class="linkb" type="button" data-terms="privacy">Informativa privacy</button></span>
 </footer>
@@ -1311,7 +1311,8 @@ function mk(r,i){
   var hz=hsh(p.id);p.pay=['loco'].concat(hz%2?['bonifico']:[]).concat(hz%3?['link']:[]);p.site=null;
   return p;
 }
-RAW.forEach(function(r,i){P.push(mk(r,i))});
+var SITE=/^https?:$/.test(location.protocol)&&!(window.claude&&window.claude.use);
+RAW.forEach(function(r,i){if(!SITE||r[11]===1)P.push(mk(r,i))});
 var extraId=0;
 function zoneOf(p){var zs=ZONES[p.city];if(!zs)return null;var best=null,bd=1e9;zs.forEach(function(z){var d=km(p,{lat:z[1],lng:z[2]});if(d<bd){bd=d;best=z[0]}});return best}
 function zshort(n){return n?n.replace(/\s*\(.*?\)/g,''):''}
@@ -1329,7 +1330,7 @@ function findGaz(t,strict){
 function nearestCity(pl){var best=null,bd=1e9;Object.keys(C).forEach(function(k){if(C[k].ai)return;var d=km(pl,C[k]);if(d<bd){bd=d;best=k}});return best?{k:best,d:Math.round(bd)}:null}
 
 /* ---------- stato ---------- */
-var S={said:{},near:null,nearText:null,zone:null,place:null,city:'cast',unknown:null,profile:'coppia',prios:{silenzio:1,vista:1},guests:2,budget:80,showBusy:true,inD:'',outD:''};
+var S={said:{},near:null,nearText:null,zone:null,place:null,city:'cast',unknown:null,profile:'coppia',prios:{},guests:2,budget:80,showBusy:true,inD:'',outD:''};
 var SAMPLE=null,rselTouched=false,U=null,hostTags={};
 function dn(s){var a=s.split('-');return Math.floor(Date.UTC(+a[0],+a[1]-1,+a[2])/864e5)}
 function iso(n){return new Date(n*864e5).toISOString().slice(0,10)}
@@ -1368,7 +1369,7 @@ function buildChips(){
   var zs=S.city&&ZONES[S.city]?ZONES[S.city]:[],zsel=$('#zone');
   zsel.innerHTML='<option value="">'+(zs.length?'Tutte le zone':(S.city?'Nessuna zona in elenco':'Scegli prima dove'))+'</option>'+zs.map(function(z){return '<option value="'+esc(z[0])+'">'+esc(zshort(z[0]))+'</option>'}).join('');
   zsel.disabled=!zs.length;zsel.value=S.zone||'';
-  var q=$('#cityq');q.innerHTML='<span>Città con strutture in demo:</span>';
+  var q=$('#cityq');q.innerHTML='<span>Città con strutture su Giusto:</span>';
   Object.keys(C).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip sm';b.textContent=C[k].n;b.setAttribute('aria-pressed',S.city===k);b.onclick=function(){S.city=k;S.unknown=null;autoBudget();buildChips();render()};q.appendChild(b)});
 }
 function findCity(t){
@@ -1378,8 +1379,10 @@ function findCity(t){
     if(t.trim()===c.n.toLowerCase())return keys[i]}
   return null;
 }
+var STOPW=/^(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|natale|capodanno|pasqua|pasquetta|ferragosto|carnevale|weekend|ponte|primavera|estate|autunno|inverno)$/i;
 function guessPlace(t){
   var m=t.match(/\b(?:a|ad|in|su|per|vicino a|zona)\s+([A-ZÀ-Ý][A-Za-zà-ÿ'’]+(?:\s+[A-ZÀ-Ý][A-Za-zà-ÿ'’]+)?)/);
+  if(m&&STOPW.test(m[1].split(/\s+/)[0]))return null;
   return m?m[1]:null;
 }
 function parseText(t,loose){
@@ -1396,14 +1399,15 @@ function parseText(t,loose){
   else if(/amici|ragazzi|giovani|gruppo|addio al/.test(low))o.profile='giovani';
   else if(/lavoro|smart ?working|trasferta|riunion/.test(low))o.profile='lavoro';
   else if(/da sol[oa]|viaggio sol[oa]|sol[oa] io/.test(low))o.profile='solo';
-  var m={silenzio:/silenzi|tranquill|quiet|riposar|relax/,vista:/vista|lago|panoram|mare/,centro:/centro|serata|locali|vita notturna|movida/,animali:/cane|cani|gatto|animal/,parcheggio:/parcheggi|macchina|auto\b/,wifi:/wi-?fi|internet|connession/,bambini:/bambin|figli/,giardino:/giardin|prato|all'aperto/};
-  Object.keys(m).forEach(function(k){if(m[k].test(low))o.prios[k]=1});
+  var m={silenzio:/silenzi|tranquill|quiet|riposar|relax/,vista:/vista|lago|panoram|mare/,centro:/centro|serata|locali|vita notturna|movida/,animali:/\b(can[ei]|cagnolin|cucciol|bassott|barboncin|labrador|chihuahua|carlin|jack russell|beagle|golden|gatt[oi]|micio|animal|pet\b|dog\b|quattro zampe)/,parcheggio:/parcheggi|posto auto|garage|in (macchina|auto)\b|con la (macchina|auto)/,wifi:/wi-?fi|internet|connession/,bambini:/bambin|figli/,giardino:/giardin|prato|all'aperto/};
+  var NEG=/\b(non|senza|niente|evit\w*|lontan[oa] da\w*|no)\b/;
+  low.split(/[,;.!?]|\bma\b|\bperò\b/).forEach(function(cl){Object.keys(m).forEach(function(k){if(!m[k].test(cl))return;if(NEG.test(cl.slice(0,cl.search(m[k])))){if(k==='centro')o.prios.silenzio=1}else o.prios[k]=1})});
   var b=low.match(/(\d{2,3})\s*(€|euro)/)||low.match(/budget\s*(?:di|massimo)?\s*(\d{2,3})/)||low.match(/\bsui\s+(\d{2,3})\b/);if(b)o.budget=clamp(parseInt(b[1],10),20,400);
-  var g2=low.match(/(\d)\s*(person|ospit|adult|amici)/)||low.match(/\bin\s+(\d)\b/);if(g2)o.guests=parseInt(g2[1],10);
+  var NUMW={due:2,tre:3,quattro:4,cinque:5,sei:6,sette:7,otto:8,nove:9,dieci:10};var g2=low.match(/(\d{1,2})\s*(person|ospit|adult|amici|ragazz)/)||low.match(/\b(?:siamo|in)\s+(\d{1,2})\b(?!\s*(nott|€|euro|km))/)||low.match(/\b(?:siamo|in)\s+(due|tre|quattro|cinque|sei|sette|otto|nove|dieci)\b/);if(g2)o.guests=clamp(NUMW[g2[1]]||parseInt(g2[1],10),1,16);else if(/\bio e (il mio|la mia) (can|bassott|cucciol|gatt|cagnolin)/.test(low)&&!/\b(e|con) (la mia|il mio) (ragazz|compagn|fidanzat|moglie|marito)/.test(low))o.guests=1;
   else if(o.profile==='coppia')o.guests=2;else if(o.profile==='solo')o.guests=1;else if(o.profile==='famiglia')o.guests=4;
   var n=low.match(/(\d{1,2})\s*nott/);if(n)o.nights=clamp(parseInt(n[1],10),1,14);
   var dcue=/non (?:mi )?(?:serve|servono)|non importa|non è importante|lascia (?:stare|perdere)|ignora|\btogli\b|rinuncio|senza/.test(low);
-  var rcue=/unico criterio|solo criterio|il criterio è|nuovo criterio|il mio criterio|cambio idea|dimentica|\banzi\b|\binvece\b|\bsolo\b.*(euro|€|notte|prezzo|budget)/.test(low)||/^\s*(no|macché|macche)\b/.test(low);
+  var rcue=/unico criterio|solo criterio|il criterio è|nuovo criterio|il mio criterio|cambio idea su tutto|ricominci|da capo|nuova ricerca|dimentica (tutto|quello)/.test(low)||/^\s*(no|macché|macche)\b/.test(low);
   if(dcue){var dr={};
     if(/vicin|zona|distanza|raggio|\bvia\b/.test(low))dr.near=1;
     if(/prezzo|budget|costo|spesa/.test(low)&&!/\d/.test(low))dr.budget=1;
@@ -1424,7 +1428,7 @@ function applyParsed(o,merge){
   if(o.near){S.near=o.near;S.nearText=null}else if(o.nearText){S.near=null;S.nearText=o.nearText}else if(changed){S.near=null;S.nearText=null}
   if(o.profile){S.profile=o.profile;S.said.profile=true}
   if(o.prios&&Object.keys(o.prios).length){if(merge){Object.keys(o.prios).forEach(function(k){S.prios[k]=1})}else S.prios=o.prios}
-  if(o.guests)S.guests=clamp(o.guests,1,8);
+  if(o.guests)S.guests=clamp(o.guests,1,16);
   if(o.nights)S.outD=iso(dn(S.inD)+o.nights);
   if(o.budget){S.budget=o.budget;S.said.budget=true}else if(changed)autoBudget();
   buildChips();render();
@@ -1520,9 +1524,9 @@ function render(){try{setTimeout(s22,0);setTimeout(refreshMatch,0)}catch(e){}
   $('#sideCol').hidden=!city;
   if(!city){
     lastList=[];
-    var ask=S.place?(esc(S.place.n)+' ('+esc(S.place.reg)+') è sulla mappa, ma il catalogo demo non ha ancora strutture qui.'):(S.unknown?('Non conosco ancora «'+esc(S.unknown)+'».'):'Scegli una città per iniziare.');
+    var ask=S.place?(esc(S.place.n)+' ('+esc(S.place.reg)+') è sulla mappa, ma su Giusto non ci sono ancora strutture qui.'):(S.unknown?('Non conosco ancora «'+esc(S.unknown)+'».'):'Scegli una città per iniziare.');
     var nc=S.place?nearestCity(S.place):null;
-    out.innerHTML='<div class="empty"><p>'+ask+'</p>'+(nc&&nc.d<=160?'<p style="margin-top:12px"><button class="btn small ghost" id="goNear" type="button">Vedi '+esc(C[nc.k].n)+' (a circa '+nc.d+' km)</button></p>':'')+'<p class="note">Città con strutture in demo: '+Object.keys(C).filter(function(k){return !C[k].ai}).map(function(k){return C[k].n}).join(', ')+'.</p>'+(S.unknown&&SAMPLE?'<p style="margin-top:14px"><button class="btn small" id="aiCity" type="button">Chiedi a Claude strutture a '+esc(S.unknown)+'</button></p><p class="note">Claude le suggerisce dalla sua conoscenza: verifica sempre prima di prenotare.</p>':'')+'</div>';
+    out.innerHTML='<div class="empty"><p>'+ask+'</p>'+(nc&&nc.d<=160?'<p style="margin-top:12px"><button class="btn small ghost" id="goNear" type="button">Vedi '+esc(C[nc.k].n)+' (a circa '+nc.d+' km)</button></p>':'')+'<p class="note">Città con strutture su Giusto: '+Object.keys(C).filter(function(k){return !C[k].ai}).map(function(k){return C[k].n}).join(', ')+'.</p>'+(S.unknown&&SAMPLE?'<p style="margin-top:14px"><button class="btn small" id="aiCity" type="button">Chiedi a Claude strutture a '+esc(S.unknown)+'</button></p><p class="note">Claude le suggerisce dalla sua conoscenza: verifica sempre prima di prenotare.</p>':'')+'</div>';
     var b=$('#aiCity');if(b)b.onclick=aiCity;
     var gn=$('#goNear');if(gn)gn.onclick=function(){S.city=nc.k;S.unknown=null;S.place=null;S.zone=null;autoBudget();buildChips();render()};
     return;
@@ -1530,7 +1534,7 @@ function render(){try{setTimeout(s22,0);setTimeout(refreshMatch,0)}catch(e){}
   var all=cityList().filter(function(p){return !S.zone||p.zone===S.zone}).map(function(p){return {p:p,s:score(p)}});
   var list=all.filter(function(x){return x.s.fits&&(S.showBusy||!x.s.busy)});
   list.sort(function(a,b){return b.s.c-a.s.c});var spc=list.filter(function(x){return SP[x.p.id]})[0];list=list.slice(0,6);if(spc){list=list.filter(function(x){return x!==spc});spc.sp=true;list.splice(Math.min(2,list.length),0,spc);list=list.slice(0,6)}lastList=list;
-  if(!list.length){out.innerHTML='<div class="empty"><p>Nessuna struttura '+(S.zone?'in demo a '+esc(zshort(S.zone)):'per questi ospiti e queste date a '+esc(city.n))+'. '+(S.zone?'Prova un\'altra zona o guarda tutta la città.':'Prova con meno ospiti o mostra anche le strutture occupate.')+'</p>'+(S.zone?'<p style="margin-top:12px"><button class="btn small" id="clrZone" type="button">Mostra tutta la città</button></p>':'')+'</div>';var cz=$('#clrZone');if(cz)cz.onclick=function(){S.zone=null;buildChips();render()};renderMap([],city);renderCmp();renderGuide();renderReviews();return}
+  if(!list.length){out.innerHTML='<div class="empty"><p>Nessuna struttura '+(S.zone?'a '+esc(zshort(S.zone)):'per questi ospiti e queste date a '+esc(city.n))+'. '+(S.zone?'Prova un\'altra zona o guarda tutta la città.':'Prova con meno ospiti o mostra anche le strutture occupate.')+'</p>'+(S.zone?'<p style="margin-top:12px"><button class="btn small" id="clrZone" type="button">Mostra tutta la città</button></p>':'')+'</div>';var cz=$('#clrZone');if(cz)cz.onclick=function(){S.zone=null;buildChips();render()};renderMap([],city);renderCmp();renderGuide();renderReviews();return}
   var n=nights();
   out.innerHTML=list.map(function(x,i){
     var p=x.p,s=x.s,dash=(s.c/100)*163.4,gp=s.gp,dist=km(p,city);
@@ -1624,7 +1628,7 @@ function renderZones(){
   var zs=ZONES[S.city]||[],box=$('#zones');
   $('#zonesWrap').hidden=!zs.length;if(!zs.length)return;
   var cnt={};cityList().forEach(function(p){cnt[p.zone]=(cnt[p.zone]||0)+1});
-  box.innerHTML=zs.map(function(z,i){var n=cnt[z[0]]||0;return '<button class="zc'+(S.zone===z[0]?' on':'')+'" type="button" data-z="'+i+'"><b>'+esc(zshort(z[0]))+'</b><span>'+esc(z[3])+'</span><small>'+(z[4]?'Apri la ricerca nei Castelli Romani':(n?n+(n>1?' strutture in demo':' struttura in demo'):'nessuna struttura in demo'))+'</small></button>'}).join('');
+  box.innerHTML=zs.map(function(z,i){var n=cnt[z[0]]||0;return '<button class="zc'+(S.zone===z[0]?' on':'')+'" type="button" data-z="'+i+'"><b>'+esc(zshort(z[0]))+'</b><span>'+esc(z[3])+'</span><small>'+(z[4]?'Apri la ricerca nei Castelli Romani':(n?n+(n>1?' strutture su Giusto':' struttura su Giusto'):'nessuna struttura su Giusto'))+'</small></button>'}).join('');
   $$('.zc',box).forEach(function(b){b.onclick=function(){var z=zs[+b.getAttribute('data-z')];if(z[4]){S.city=z[4];S.zone=null;autoBudget()}else S.zone=(S.zone===z[0]?null:z[0]);buildChips();render();$('#cerca').scrollIntoView({behavior:'smooth',block:'start'})}});
 }
 function renderGuide(){
@@ -1654,13 +1658,13 @@ function portalUrl(p){
 var PAYN={loco:'Alla struttura, all\'arrivo',bonifico:'Bonifico alla struttura',link:'Link di pagamento della struttura (carta, PayPal, Satispay)'};
 function directLink(p){return p.site?(/^https?:/i.test(p.site)?p.site:'https://'+p.site):'https://www.google.com/search?q='+encodeURIComponent(p.name+' '+(C[p.city]?C[p.city].n:'')+' sito ufficiale')}
 function directLabel(p){return p.site?'Sito della struttura':'Cerca il sito ufficiale'}
-function cinPill(p){return (p.mode==='diretta'||(p.host&&p.cin))?'<span class="pill ok" title="'+(p.host?'Dichiarato dall\'host in fase di iscrizione':'Dato simulato nella demo')+'">'+(p.host&&p.cin?'CIN '+esc(p.cin):'CIN verificato (demo)')+'</span>':''}
+function cinPill(p){return (p.mode==='diretta'||(p.host&&p.cin))?'<span class="pill ok" title="'+(p.host?'Dichiarato dall\'host in fase di iscrizione':'Dato in verifica')+'">'+(p.host&&p.cin?'CIN '+esc(p.cin):'CIN in verifica')+'</span>':''}
 function cinFormat(v){v=String(v||'').replace(/\s+/g,'').toUpperCase();return /^[A-Z0-9]{8,24}$/.test(v)?v:null}
 var TERMS={
  guest:['Termini per gli ospiti',[
   ['Che cos\'è Giusto','Giusto confronta strutture ricettive e ti mette in contatto con loro. Non è una struttura ricettiva né un\'agenzia di viaggi e non è parte del contratto di soggiorno.'],
   ['Richiesta e contratto','Quando invii una richiesta, questa arriva alla struttura. Il soggiorno è confermato solo quando la struttura accetta. Il contratto è tra te e la struttura.'],
-  ['Pagamento','Paghi con carta su Giusto, tramite Stripe: il denaro va alla struttura e Giusto trattiene la sua commissione (7% del prezzo, divisa tra te e la struttura; 5% se la struttura ha il Pro). Giusto non risponde del servizio, dei rimborsi e delle contestazioni, che restano alla struttura. In demo il pagamento è simulato. Diffida di richieste di pagamento arrivate fuori da Giusto.'],
+  ['Pagamento','Paghi con carta su Giusto, tramite Stripe: il denaro va alla struttura e Giusto trattiene la sua commissione (7% del prezzo, divisa tra te e la struttura; 5% se la struttura ha il Pro). Giusto non risponde del servizio, dei rimborsi e delle contestazioni, che restano alla struttura. Il pagamento online si attiva con il lancio: oggi nessun addebito. Diffida di richieste di pagamento arrivate fuori da Giusto.'],
   ['Prezzi','I prezzi sono comunicati dalle strutture. Il confronto con i portali è indicativo e riferito al momento della ricerca. Vale il prezzo confermato dalla struttura. L\'imposta di soggiorno, se prevista, può essere dovuta a parte.'],
   ['Cosa vede la struttura','La struttura vede date, numero di ospiti e totale; nome e contatti compaiono dopo il tuo pagamento. Se non risponde entro 72 ore ti proponiamo altre strutture.'],['Strutture sponsorizzate','Alcune strutture pagano per comparire tra le prime. Le riconosci dall\'etichetta «Sponsorizzato». Compaiono solo se sono adatte alla tua ricerca e il loro punteggio è calcolato come quello delle altre.'],['Cancellazioni e rimborsi','Valgono le regole della struttura, che deve comunicartele prima della conferma.'],
   ['Punteggio e spiegazioni AI','Il punteggio di adattamento e i testi che lo spiegano sono generati in modo automatico, sono indicativi e possono contenere errori. Verifica i dettagli importanti con la struttura.'],
@@ -1683,14 +1687,14 @@ var TERMS={
   ['A chi vanno','Alla struttura a cui scrivi, solo dopo il tuo pagamento, ai fornitori tecnici, a Stripe per i pagamenti e ai servizi di intelligenza artificiale che elaborano il testo delle ricerche.'],
   ['Per quanto tempo','Solo il tempo necessario alle finalità, poi vengono cancellati o resi anonimi.'],
   ['I tuoi diritti','Puoi chiedere accesso, correzione, cancellazione, limitazione e portabilità dei dati e opporti al trattamento. Hai diritto di reclamo al Garante per la protezione dei dati personali.'],
-  ['Archiviazione nel browser','Usiamo solo archiviazione tecnica (per esempio ricordare il tuo profilo). Non usiamo cookie di profilazione o pubblicitari. Se in futuro li useremo, ti chiederemo il consenso.'],['In questa demo','Nome ed email restano solo nel tuo browser e nessuna richiesta viene inviata.']]]
+  ['Archiviazione nel browser','Usiamo solo archiviazione tecnica (per esempio ricordare il tuo profilo). Non usiamo cookie di profilazione o pubblicitari. Se in futuro li useremo, ti chiederemo il consenso.'],['Oggi','Nome ed email restano solo nel tuo browser e nessuna richiesta viene inviata.']]]
 };
 TERMS.rank=['Come ordiniamo i risultati',[
   ['Il punteggio','Per ogni struttura calcoliamo quanto è adatta a te da 0 a 100. Contano: le recensioni di chi ti somiglia (con poche recensioni ci si avvicina alla media di tutti), quanto la struttura soddisfa ciò che ti importa, se rientra nel budget e quanto è vicina al punto che hai indicato.'],
   ['Disponibilità','Le strutture occupate possono restare visibili, con l\'indicazione di quando tornano libere.'],
   ['Pubblicità','Le strutture sponsorizzate sono segnate con l\'etichetta «Sponsorizzato» e compaiono in terza posizione, ma solo se rispettano i filtri della tua ricerca. Pagare non cambia il punteggio.'],
   ['AI','Le spiegazioni sono scritte da un\'intelligenza artificiale a partire dagli stessi dati. Possono contenere errori.']]];
-function openTerms(k){var T=TERMS[k];if(!T)return;var d=$('#dlg2');$('#dlg2Body').innerHTML='<h3>'+T[0]+'</h3><p class="note" style="margin:0">Bozza per la demo: da far rivedere a un legale prima del lancio.</p><div class="tm">'+T[1].map(function(x){return '<h4>'+x[0]+'</h4><p>'+x[1]+'</p>'}).join('')+'</div><div class="acts"><button class="btn" id="tmNo" type="button">Chiudi</button></div>';$('#tmNo').onclick=function(){d.close()};if(!d.open)d.showModal()}
+function openTerms(k){var T=TERMS[k];if(!T)return;var d=$('#dlg2');$('#dlg2Body').innerHTML='<h3>'+T[0]+'</h3><p class="note" style="margin:0">Versione in revisione legale prima del lancio.</p><div class="tm">'+T[1].map(function(x){return '<h4>'+x[0]+'</h4><p>'+x[1]+'</p>'}).join('')+'</div><div class="acts"><button class="btn" id="tmNo" type="button">Chiudi</button></div>';$('#tmNo').onclick=function(){d.close()};if(!d.open)d.showModal()}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-terms]');if(t){e.preventDefault();openTerms(t.getAttribute('data-terms'))}});
 function openPortal(id){
   var p=byId(id),n=nights(),a=p.price*n,g=usPrice(p)*n;
@@ -1715,7 +1719,7 @@ function openBook(id){
     var nf=nextFree(p);
     b=dlg('<h3>'+esc(p.name)+'</h3><p class="mute">È occupata in queste date.'+(nf?' Torna libera '+nf+'.':'')+'</p>'+who+terms+'<p class="note" style="margin:0">La richiesta arriva alla struttura, che risponde con le date libere. Non si paga nulla ora.</p><div class="acts"><button class="btn" id="dOk" type="button">Invia richiesta</button><button class="btn ghost" id="dNo" type="button">Chiudi</button></div>');
   }else{
-    b=dlg('<h3>Richiedi la prenotazione</h3><div><div class="dl"><span>'+esc(p.name)+'</span><b>'+esc(C[p.city].n)+'</b></div>'+inl+'<div class="dl"><span>'+n+(n>1?' notti':' notte')+' × '+gp+' €</span><b>'+fmt(tot)+' €</b></div><div class="dl g"><span>Su '+p.portal+' pagheresti</span><b>'+fmt(port)+' €</b></div></div>'+who+pays+terms+'<p class="note" style="margin:0"><b>Non paghi ora.</b> La struttura ti risponde e conferma; poi paghi con carta su Giusto (Stripe) e ricevi i contatti. In demo il pagamento è simulato. '+(p.host?'CIN dichiarato dall\'host.':'CIN verificato (dato simulato in demo).')+'</p><div class="acts"><button class="btn" id="dOk" type="button">Invia richiesta alla struttura</button><button class="btn ghost" id="dNo" type="button">Annulla</button></div>');
+    b=dlg('<h3>Richiedi la prenotazione</h3><div><div class="dl"><span>'+esc(p.name)+'</span><b>'+esc(C[p.city].n)+'</b></div>'+inl+'<div class="dl"><span>'+n+(n>1?' notti':' notte')+' × '+gp+' €</span><b>'+fmt(tot)+' €</b></div><div class="dl g"><span>Su '+p.portal+' pagheresti</span><b>'+fmt(port)+' €</b></div></div>'+who+pays+terms+'<p class="note" style="margin:0"><b>Non paghi ora.</b> La struttura ti risponde e conferma; poi paghi con carta su Giusto (Stripe) e ricevi i contatti. Il pagamento online si attiva con il lancio: oggi nessun addebito. '+(p.host?'CIN dichiarato dall\'host.':'CIN in verifica.')+'</p><div class="acts"><button class="btn" id="dOk" type="button">Invia richiesta alla struttura</button><button class="btn ghost" id="dNo" type="button">Annulla</button></div>');
   }
   $('#dNo',b).onclick=closeD;
   $('#dOk',b).onclick=function(){
@@ -1728,7 +1732,7 @@ function openBook(id){
     addReq({pid:p.id,pname:p.name,city:C[p.city].n,d:dts,n:n,guests:S.guests,tot:s.busy?0:tot,busy:!!s.busy,nm:nm,em:em,tel:tel,msg:note,pay:pk?PAYN[pk]:''});
     if(U&&!s.busy){U.bookings=(U.bookings||[]).concat([{name:p.name,city:C[p.city].n,d:dts+' (richiesta)',tot:tot}]);saveU()}
     var wa=p.wa?String(p.wa).replace(/[^0-9]/g,''):'';
-    b.innerHTML='<h3>Richiesta pronta</h3><p class="mute">Grazie '+esc(nm.split(' ')[0])+'. La struttura vedrà nome e contatti dopo il tuo pagamento su Giusto. Se non risponde entro 72 ore ti proponiamo altre strutture. Questa è una demo: nessuna email viene inviata. Per fare prima puoi scrivere tu alla struttura con il messaggio qui sotto.</p><div class="msgbox" id="msgTxt">'+esc(msg)+'</div><div class="acts"><button class="btn" id="cpMsg" type="button">Copia il messaggio</button><a class="btn ghost" href="'+directLink(p)+'" target="_blank" rel="noopener">'+directLabel(p)+'</a>'+(wa?'<a class="btn ghost" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Scrivi su WhatsApp</a>':'')+'<button class="btn ghost" id="dNo2" type="button">Chiudi</button></div><p class="note" id="cpSt" style="margin:0"></p>';
+    b.innerHTML='<h3>Richiesta pronta</h3><p class="mute">Grazie '+esc(nm.split(' ')[0])+'. La struttura vedrà nome e contatti dopo il tuo pagamento su Giusto. Se non risponde entro 72 ore ti proponiamo altre strutture. Per fare prima puoi scrivere tu alla struttura con il messaggio qui sotto.</p><div class="msgbox" id="msgTxt">'+esc(msg)+'</div><div class="acts"><button class="btn" id="cpMsg" type="button">Copia il messaggio</button><a class="btn ghost" href="'+directLink(p)+'" target="_blank" rel="noopener">'+directLabel(p)+'</a>'+(wa?'<a class="btn ghost" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Scrivi su WhatsApp</a>':'')+'<button class="btn ghost" id="dNo2" type="button">Chiudi</button></div><p class="note" id="cpSt" style="margin:0"></p>';
     $('#dNo2',b).onclick=closeD;
     $('#cpMsg',b).onclick=function(){var st=$('#cpSt',b);try{navigator.clipboard.writeText(msg).then(function(){st.textContent='Messaggio copiato.'},function(){sel()})}catch(e){sel()}function sel(){var r=document.createRange();r.selectNodeContents($('#msgTxt',b));var g=getSelection();g.removeAllRanges();g.addRange(r);st.textContent='Seleziona e copia il testo.'}};
   };
@@ -1750,9 +1754,9 @@ function openAcct(role){
      '<div class="row2"><div><label class="l" for="an" style="margin-top:4px">Nome</label><input type="text" id="an" value="'+esc(T.name)+'" autocomplete="name"></div><div><label class="l" for="ae" style="margin-top:4px">Email</label><input type="email" id="ae" value="'+esc(T.email)+'" autocomplete="email"></div></div>'+
      (T.role==='ospite'?'<div><label class="l" style="margin-top:0">Come viaggi di solito</label><div class="chips" id="ap"></div></div><div><label class="l" style="margin-top:0">Cosa conta di più</label><div class="chips" id="aq"></div></div><div><div class="rv"><label class="l" for="ab" style="margin:0">Budget a notte</label><output id="abO">'+T.budget+' €</output></div><input type="range" id="ab" min="40" max="400" step="5" value="'+T.budget+'"></div>':
       '<div><label class="l" for="as" style="margin-top:0">Nome della tua struttura (facoltativo)</label><input type="text" id="as" value="'+esc(T.struct)+'"></div>')+
-     (U&&U.bookings&&U.bookings.length?'<div><label class="l" style="margin-top:0">Le tue prenotazioni (demo)</label>'+U.bookings.map(function(x){return '<div class="dl"><span>'+esc(x.name)+', '+esc(x.city)+' · '+esc(x.d)+'</span><b>'+fmt(x.tot)+' €</b></div>'}).join('')+'</div>':'')+
+     (U&&U.bookings&&U.bookings.length?'<div><label class="l" style="margin-top:0">Le tue prenotazioni</label>'+U.bookings.map(function(x){return '<div class="dl"><span>'+esc(x.name)+', '+esc(x.city)+' · '+esc(x.d)+'</span><b>'+fmt(x.tot)+' €</b></div>'}).join('')+'</div>':'')+
      (U?'':'<label class="switch" style="margin:0"><input type="checkbox" id="aTerms"'+(T.terms?' checked':'')+'><span>Ho letto i <a href="#" data-terms="'+(T.role==='host'?'host':'guest')+'">Termini</a> e l\'<a href="#" data-terms="privacy">Informativa privacy</a>.</span></label>')+
-     '<p class="note" style="margin:0">Demo: nessuna password. Nome ed email restano solo in questo browser.</p><div class="state" id="aErr"></div>'+
+     '<p class="note" style="margin:0">Nessuna password: nome ed email restano solo in questo browser.</p><div class="state" id="aErr"></div>'+
      '<div class="acts"><button class="btn" id="aSave" type="button">'+(U?'Salva':'Crea profilo')+'</button>'+(U?'<button class="btn ghost" id="aOut" type="button">Esci</button>':'')+'<button class="btn ghost" id="aNo" type="button">Chiudi</button></div>');
     var keep=function(){T.name=$('#an',b).value;T.email=$('#ae',b).value;var s=$('#as',b);if(s)T.struct=s.value;var tc=$('#aTerms',b);if(tc)T.terms=tc.checked};
     $$('#rl .chip',b).forEach(function(c){c.onclick=function(){keep();T.role=c.getAttribute('data-r');draw()}});
@@ -1803,7 +1807,7 @@ function followUp(act){
   act=act||'';
   var c=S.city?C[S.city].n:null;
   if(!c){
-    if(S.place)return act+pick(['Conosco '+S.place.n+' ('+S.place.reg+'), ma lì non ho ancora strutture nel catalogo demo. Posso mostrarti la città più vicina?','Su '+S.place.n+' non ho ancora strutture in demo. Dimmi se ti va bene una zona vicina.']);
+    if(S.place)return act+pick(['Conosco '+S.place.n+' ('+S.place.reg+'), ma lì non ho ancora strutture su Giusto. Posso mostrarti la città più vicina?','Su '+S.place.n+' non ho ancora strutture su Giusto. Dimmi se ti va bene una zona vicina.']);
     return act+pick(['Quel posto non lo conosco ancora. Prova con una città o una zona italiana, per esempio Roma, Venezia o Lecce.','Non trovo quel posto. Dove vorresti andare?']);
   }
   var t=(act?act+'Ora cerco':pick(['Ok, ','Va bene, ','Perfetto, '])+pick(['guardo','cerco','ti cerco qualcosa']))+' a '+c+(S.zone?' ('+zshort(S.zone)+')':'')+(S.near?', vicino a '+S.near.label:'')+(S.budget<400?', fino a '+S.budget+' € a notte':'')+'. ';
@@ -1862,15 +1866,16 @@ function chatSend(txt){
   if(!SAMPLE){CH.push({r:'a',t:followUp(act)});drawChat();renderSays();openMatch(true);return}
   drawChat();var btn=$('#parseBtn');btn.disabled=true;
   var convo=CH.slice(-12).map(function(m){return (m.r==='u'?'Viaggiatore: ':'Assistente: ')+m.t}).join('\n');
-  SAMPLE.json('Sei l\'assistente di Giusto, un aggregatore di strutture ricettive. Parli in italiano con un viaggiatore. Ricava da tutta la conversazione ciò che ha detto finora (in modo cumulativo) e rispondi SOLO con JSON: {"reply":"risposta naturale e colloquiale, 2-4 frasi, come parleresti a un amico: conferma cosa hai capito, rispondi a eventuali domande sul luogo in modo breve e onesto, e fai al massimo UNA domanda utile; se la richiesta è difficile da soddisfare (budget troppo basso, zona lontana) dillo con franchezza e spiega che mostri comunque le soluzioni più adatte","near":{"label":"nome del punto di riferimento (via, stazione, ospedale, monumento) a cui il viaggiatore vuole stare vicino","lat":numero stimato,"lng":numero stimato} oppure null,"city":"città o zona o null","profile":"coppia|famiglia|giovani|lavoro|solo|null","prios":["silenzio","vista","centro","animali","parcheggio","wifi","bambini","giardino"],"extra":["requisiti molto specifici che non rientrano nelle priorità, con le parole del viaggiatore, es. parete lilla, culla, piano terra"],"budget":numero euro a notte oppure null,"guests":numero oppure null,"nights":numero oppure null}. Non inventare nulla che il viaggiatore non abbia detto. Città in catalogo: '+Object.keys(C).map(function(k){return C[k].n}).join(', ')+'. Se lo Stato attuale ha criteri non soddisfatti, nella reply elenca quali sono e chiedi quale criterio conta di più oppure se uno si può lasciare. Se il viaggiatore risponde indicando il nuovo criterio (per esempio il solo budget) o dice che un criterio non serve più, usa solo quello e conferma che ignori gli altri. Aggiungi "replace":true se i criteri precedenti non valgono più (in quel caso near, prios e city riguardano solo l\'ultimo messaggio) e "drop":["near","budget","prios"] per i criteri da togliere. Lo Stato attuale è già aggiornato con l\'ultimo messaggio. Stato attuale: '+JSON.stringify({azione_gia_applicata:act||null,non_soddisfatti:shortfall(),vicino_a:S.near?S.near.label:null,citta:S.city?C[S.city].n:null,profilo:S.profile,priorita:Object.keys(S.prios),budget:S.budget,ospiti:S.guests})+'\nConversazione:\n'+convo,{modelTier:'quick',cache:false})
+  SAMPLE.json('Sei l\'assistente di Giusto, un aggregatore di strutture ricettive. Parli in italiano con un viaggiatore. Ricava da tutta la conversazione ciò che ha detto finora (in modo cumulativo). Leggi ogni parola con precisione: ogni requisito esplicito va in prios se corrisponde a una di quelle elencate, altrimenti in extra con le parole esatte del viaggiatore. Le negazioni non sono priorità: «lontano dal centro», «niente movida» significano silenzio, mai centro; «senza animali» non è animali. Qualunque animale citato (cane, bassotto, gatto…) significa animali. Conta le persone con cura: «io e il mio bassotto» è 1 ospite, «io e la mia ragazza» sono 2, «siamo in 5» sono 5. Mesi e feste (agosto, Natale, Pasqua) non sono luoghi. Non aggiungere MAI priorità che il viaggiatore non ha detto. Rispondi SOLO con JSON: {"search_query":"frase di 6-14 parole per cercare sul web alloggi che rispondono a tutto: tipo di alloggio, luogo, ogni requisito ed extra","reply":"risposta naturale e colloquiale, 2-4 frasi, come parleresti a un amico: conferma cosa hai capito, rispondi a eventuali domande sul luogo in modo breve e onesto, e fai al massimo UNA domanda utile; se la richiesta è difficile da soddisfare (budget troppo basso, zona lontana) dillo con franchezza e spiega che mostri comunque le soluzioni più adatte","near":{"label":"nome del punto di riferimento (via, stazione, ospedale, monumento) a cui il viaggiatore vuole stare vicino","lat":numero stimato,"lng":numero stimato} oppure null,"city":"città o zona o null","profile":"coppia|famiglia|giovani|lavoro|solo|null","prios":["silenzio","vista","centro","animali","parcheggio","wifi","bambini","giardino"],"extra":["requisiti molto specifici che non rientrano nelle priorità, con le parole del viaggiatore, es. parete lilla, culla, piano terra"],"budget":numero euro a notte oppure null,"guests":numero oppure null,"nights":numero oppure null}. Non inventare nulla che il viaggiatore non abbia detto. Città in catalogo: '+Object.keys(C).map(function(k){return C[k].n}).join(', ')+'. Se lo Stato attuale ha criteri non soddisfatti, nella reply elenca quali sono e chiedi quale criterio conta di più oppure se uno si può lasciare. Se il viaggiatore risponde indicando il nuovo criterio (per esempio il solo budget) o dice che un criterio non serve più, usa solo quello e conferma che ignori gli altri. Aggiungi "replace":true se i criteri precedenti non valgono più (in quel caso near, prios e city riguardano solo l\'ultimo messaggio) e "drop":["near","budget","prios"] per i criteri da togliere. Lo Stato attuale è già aggiornato con l\'ultimo messaggio. Stato attuale: '+JSON.stringify({azione_gia_applicata:act||null,non_soddisfatti:shortfall(),vicino_a:S.near?S.near.label:null,citta:S.city?C[S.city].n:null,profilo:S.profile,priorita:Object.keys(S.prios),budget:S.budget,ospiti:S.guests})+'\nConversazione:\n'+convo,{modelTier:'quick',cache:false})
   .then(function(o){
-    var pr={};(o.prios||[]).forEach(function(k){if(PRIOS.some(function(q){return q[0]===k}))pr[k]=1});
+    var pr={};(Array.isArray(o.prios)?o.prios:[]).forEach(function(k){if(PRIOS.some(function(q){return q[0]===k}))pr[k]=1});
     var r={profile:PROFILES.some(function(q){return q[0]===o.profile})?o.profile:null,prios:pr,budget:typeof o.budget==='number'?clamp(o.budget,20,400):null,guests:typeof o.guests==='number'?o.guests:null,nights:typeof o.nights==='number'?clamp(o.nights,1,14):null};
     if(o.city&&typeof o.city==='string'){var k=findCity(o.city);if(k)r.city=k;else{r.unknown=o.city;r.place=findGaz(o.city,false)}}
     if(o.near&&typeof o.near==='object'&&typeof o.near.lat==='number'&&typeof o.near.lng==='number')r.near={label:String(o.near.label||'il punto indicato'),lat:o.near.lat,lng:o.near.lng};
+    if(!locked&&!Object.keys(pr).length)r.prios={};
     if(locked){r.prios={};delete r.near}
     else{if(o.replace===true)r.replace=true;if(Array.isArray(o.drop)){r.drop={near:o.drop.indexOf('near')>-1,budget:o.drop.indexOf('budget')>-1,allPrios:o.drop.indexOf('prios')>-1}}}
-    applyParsed(r,false);S.extra=Array.isArray(o.extra)?o.extra.filter(function(x){return typeof x==='string'&&x.trim()}).map(function(x){return x.trim()}).slice(0,4):[];
+    S.query=typeof o.search_query==='string'?o.search_query.slice(0,160):'';S.qKey=CH.filter(function(m){return m.r==='u'}).length;applyParsed(r,false);S.extra=Array.isArray(o.extra)?o.extra.filter(function(x){return typeof x==='string'&&x.trim()}).map(function(x){return x.trim()}).slice(0,4):[];
     var rep=String(o.reply||followUp()),sf=shortfall();if(sf.length&&!/non ho trovato|nessuna/i.test(rep))rep+=' (Per la cronaca: '+sf.join('; ')+'. Ti mostro comunque le più adatte.)';
     CH.push({r:'a',t:rep});drawChat();renderSays();explainAll();openMatch(true);
   })
@@ -1906,7 +1911,7 @@ function aiCity(){
   var name=S.unknown,btn=$('#aiCity'),st=$('#parseState');if(!name)return;if(btn)btn.disabled=true;st.textContent='Claude sta cercando strutture a '+name+'…';
   SAMPLE.json('Elenca 5 strutture ricettive realmente esistenti e note a "'+name+'"'+(S.place?' ('+S.place.reg+', centro circa '+S.place.lat+', '+S.place.lng+')':'')+' (hotel, B&B o appartamenti). Rispondi solo con JSON: {"found":true,"name":"nome della città","lat":numero,"lng":numero,"structures":[{"name":"...","type":"...","lat":numero,"lng":numero,"price":prezzo indicativo a notte in euro per una doppia,"cap":ospiti massimi,"tags":["silenzio","vista","centro","animali","parcheggio","wifi","bambini","giardino"]}],"go":["3 o 4 cose da non perdere"],"sleep":["2 o 3 zone dove dormire"],"avoid":["2 o 3 cose da evitare"],"zones":[{"name":"quartiere, frazione o borgo vicino","lat":numero,"lng":numero,"desc":"una frase su carattere e cosa aspettarsi"}]}. Includi solo strutture che conosci con certezza; se non conosci il luogo o non sei sicuro rispondi {"found":false}. Coordinate approssimative ma realistiche.',{modelTier:'default'})
   .then(function(o){
-    if(!o||!o.found||!o.structures||!o.structures.length||typeof o.lat!=='number'){st.textContent='Claude non conosce abbastanza strutture a '+name+'. Prova una delle città in demo.';return}
+    if(!o||!o.found||!o.structures||!o.structures.length||typeof o.lat!=='number'){st.textContent='Claude non conosce abbastanza strutture a '+name+'. Prova un\'altra città.';return}
     var key='ai'+(++extraId);
     C[key]={n:String(o.name||name),hue:(hsh(name)%300)+20,lat:o.lat,lng:o.lng,al:[String(o.name||name).toLowerCase()],go:(o.go||[]).map(String),sleep:(o.sleep||[]).map(String),avoid:(o.avoid||[]).map(String),ai:true};
     ZONES[key]=(o.zones||[]).filter(function(z){return z&&typeof z.lat==='number'&&typeof z.lng==='number'&&z.name}).slice(0,10).map(function(z){return [String(z.name),z.lat,z.lng,String(z.desc||'')]});if(!ZONES[key].length)delete ZONES[key];
@@ -1921,12 +1926,45 @@ function aiCity(){
 }
 
 var wctl=0;
+function webQuery(){
+  var W={silenzio:'tranquillo',vista:'con vista',centro:'in centro',animali:'animali ammessi',parcheggio:'con parcheggio',wifi:'con wifi',bambini:'adatto ai bambini',giardino:'con giardino'};
+  var place=(S.city&&C[S.city]?C[S.city].n:S.unknown)||'';
+  if(S.query&&S.qKey===CH.filter(function(m){return m.r==='u'}).length)return S.query;if(S.zone)place=zshort(S.zone)+' '+place;
+  return ['alloggio B&B appartamento',place,S.near?'vicino a '+S.near.label:'',Object.keys(S.prios||{}).map(function(k){return W[k]||k}).join(' '),(S.extra||[]).join(' '),S.budget<400?'sotto '+S.budget+' euro a notte':''].filter(Boolean).join(' ');
+}
+function addWeb(L,src){
+  var added=0,have={},key=curKey(),ctr=S.near&&typeof S.near.lat==='number'?S.near:(S.city&&C[S.city]?C[S.city]:(S.place||null));
+  P.forEach(function(p){if(p.webKey===key)have[p.name.toLowerCase()]=1});
+  (L||[]).slice(0,6).forEach(function(x){
+    if(!x||!x.name||have[String(x.name).toLowerCase()])return;
+    var pr=typeof x.price==='number'&&x.price>0?Math.round(x.price):null;
+    if(pr&&S.budget<400&&pr>S.budget*1.15)return;
+    if(typeof x.cap==='number'&&x.cap<S.guests)return;
+    var lat=typeof x.lat==='number'?x.lat:(ctr?ctr.lat:0),lng=typeof x.lng==='number'?x.lng:(ctr?ctr.lng:0);
+    var l=(x.tags||[]).map(function(k){for(var q in LET)if(LET[q]===k)return q;return ''}).join('');
+    var where=String(x.where||x.source||x.url||'');
+    var p=mk([S.city||'cast',String(x.name),String(x.type||'Struttura'),lat,lng,pr||0,clamp(+x.cap||S.guests||2,1,16),l,'l',/airbnb/i.test(where)?'A':(/booking/i.test(where)?'B':'S')],P.length+(++wctl));
+    p.ai=true;p.real=false;p.web=1;p.webKey=key;p.noGeo=typeof x.lat!=='number';p.url=/^https:\/\//.test(x.url||'')?String(x.url):'';p.aiWhy=String(x.why||'');p.aiMiss=x.miss?String(x.miss):'';p.where=where;p.town=(S.city&&C[S.city]?C[S.city].n:S.unknown)||'';P.push(p);added++;have[p.name.toLowerCase()]=1;
+  });
+  return added;
+}
+function siteWeb(){
+  var st=$('#parseState'),key=curKey(),said=CH.filter(function(m){return m.r==='u'}).map(function(m){return m.t}).join(' | ');
+  var req={richiesta:said||null,luogo:(S.city&&C[S.city]?C[S.city].n:S.unknown)||null,vicino_a:S.near?S.near.label:(S.nearText||null),budget_a_notte:S.budget<400?S.budget:null,ospiti:S.guests,priorita:Object.keys(S.prios||{}).map(pname),richieste_specifiche:S.extra||[],date:S.inD?(S.inD+' / '+S.outD):null};
+  st.textContent='Cerco sul web le strutture più adatte…';
+  return fetch('/api/websearch',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:webQuery(),req:req})})
+  .then(function(r){return r.json().then(function(o){if(!r.ok)throw {code:o&&o.error==='no_key'?'no_key':'unavailable',message:o&&o.error};return o})})
+  .then(function(o){if(key!==curKey())return;var n=addWeb(o.structures,'web');render();st.textContent=n?('Ho trovato sul web '+n+' strutture adatte: apri la scheda per prezzo e disponibilità.'):'Sul web non ho trovato strutture che rispondono a tutto: guarda la mappa con le offerte dei portali.'})
+  .catch(function(e){st.textContent=e&&e.code==='no_key'?'La ricerca sul web non è ancora attiva: guarda la mappa con le offerte dei portali.':aiMsg(e)})
+  .then(function(){MX.webDone=key;refreshMatch()});
+}
 function aiWeb(){
+  if(SITE){siteWeb();return}
   if(!SAMPLE)return;
   if(!S.city||!C[S.city]){if(S.unknown)aiCity();return}
   var btn=$('#aiWeb'),st=$('#parseState'),city=C[S.city];btn.disabled=true;
   var last=(CH.filter(function(m){return m.r==='u'}).slice(-1)[0]||{}).t||'';
-  var req={richiesta:last||null,luogo:city.n,vicino_a:S.near?S.near.label:null,budget_a_notte:S.budget,ospiti:S.guests,profilo:S.profile,priorita:Object.keys(S.prios||{}),richieste_specifiche:S.extra||[]};
+  var req={richiesta:CH.filter(function(m){return m.r==='u'}).map(function(m){return m.t}).join(' | ')||null,luogo:city.n,vicino_a:S.near?S.near.label:null,budget_a_notte:S.budget,ospiti:S.guests,profilo:S.profile,priorita:Object.keys(S.prios||{}),richieste_specifiche:S.extra||[]};
   st.textContent='Claude sta cercando sul web le strutture più adatte a '+city.n+'…';
   SAMPLE.json('Sei il motore di ricerca di Giusto, un aggregatore di alloggi. Cerca nella tua conoscenza del web fino a 6 strutture ricettive REALMENTE ESISTENTI (hotel, B&B, case vacanza, appartamenti) che rispondono meglio a questa richiesta. Se nessuna risponde a tutto, proponi le più vicine e dì con onestà cosa manca. Includi solo strutture che conosci con certezza; se non ne conosci, rispondi {"structures":[]}. Rispondi SOLO con JSON: {"structures":[{"name":"nome esatto","type":"tipo","lat":numero,"lng":numero,"price":prezzo indicativo a notte in euro per una doppia,"cap":ospiti massimi,"tags":["silenzio","vista","centro","animali","parcheggio","wifi","bambini","giardino"],"why":"una frase: perché è adatta a questa richiesta","miss":"cosa manca rispetto alla richiesta, oppure null","where":"dove si trova di solito: Booking, Airbnb o sito ufficiale"}]}. Coordinate approssimative ma realistiche, vicine a '+city.n+' ('+city.lat+', '+city.lng+'). Richiesta: '+JSON.stringify(req),{modelTier:'default'})
   .then(function(o){
@@ -1934,9 +1972,8 @@ function aiWeb(){
     L.slice(0,6).forEach(function(x){
       if(!x||typeof x.lat!=='number'||typeof x.lng!=='number'||typeof x.price!=='number'||!x.name||have[String(x.name).toLowerCase()])return;
       var l=(x.tags||[]).map(function(k){for(var q in LET)if(LET[q]===k)return q;return ''}).join('');
-      var src=/airbnb/i.test(x.where||'')?'A':(/booking/i.test(x.where||'')?'B':'S');
-      var p=mk([S.city,String(x.name),String(x.type||'Struttura'),x.lat,x.lng,clamp(Math.round(x.price),25,900),clamp(+x.cap||2,1,12),l,'l',src],P.length+(++wctl));
-      p.ai=true;p.real=false;p.web=1;p.aiWhy=String(x.why||'');p.aiMiss=x.miss?String(x.miss):'';P.push(p);added++;
+      if(S.budget<400&&x.price>S.budget*1.15)return;if(typeof x.cap==='number'&&x.cap<S.guests)return;
+      added+=addWeb([x]);
     });
     render();
     st.textContent=added?('Claude ha trovato '+added+' strutture sul web, aggiunte ai risultati con l\'etichetta «Suggerita da Claude». Prezzi indicativi: verifica disponibilità e prezzo prima di prenotare.'):'Claude non conosce con certezza altre strutture adatte qui. Prova ad allargare la zona o il budget.';
@@ -1944,14 +1981,16 @@ function aiWeb(){
   .catch(function(e){st.textContent=aiMsg(e)}).then(function(){btn.disabled=false;MX.webDone=curKey();refreshMatch()});
 }
 /* ---------- Stay22: alloggi su tutto il web ---------- */
-var STAY22_AID='demo_affiliate_id'; /* sostituisci con il tuo codice affiliato Stay22 (hub.stay22.com) */
+var STAY22_AID='giusto'; /* codice affiliato Stay22: sul sito arriva da /api/config (variabile STAY22_AID su Cloudflare) */
+if(!SITE){var fs=document.getElementById('ftSim');if(fs)fs.textContent='Versione di prova: tranne Pio XI, le strutture elencate non sono partner di Giusto e i loro prezzi, punteggi e disponibilità sono simulati.'}
+if(SITE)fetch('/api/config').then(function(r){return r.json()}).then(function(o){if(o&&o.stay22){STAY22_AID=String(o.stay22);var f=$('#mxs22');if(f)f.src=s22url({list:true})}}).catch(function(){});
 var s22last='';
 function s22url(o){o=o||{};
   var c=S.city&&C[S.city]?C[S.city]:null,pt=S.near&&typeof S.near.lat==='number'?S.near:(S.place&&typeof S.place.lat==='number'?S.place:c);
   var q={aid:STAY22_AID,ljs:'it',currency:'EUR',maincolor:'30B898',priceper:'nightly',adults:S.guests||2,limit:30,campaign:'giusto_app',listviewexpand:'true'};
-  if(o.lat){q.lat=(+o.lat).toFixed(5);q.lng=(+o.lng).toFixed(5);q.zoom=o.zoom||16}else if(pt){q.lat=(+pt.lat).toFixed(5);q.lng=(+pt.lng).toFixed(5);q.zoom=S.near?15:13}else if(S.unknown){q.address=S.unknown}else return '';
+  if(o.address){q.address=o.address;q.zoom=16}else if(o.lat){q.lat=(+o.lat).toFixed(5);q.lng=(+o.lng).toFixed(5);q.zoom=o.zoom||16}else if(pt){q.lat=(+pt.lat).toFixed(5);q.lng=(+pt.lng).toFixed(5);q.zoom=S.near?15:13}else if(S.unknown){q.address=S.unknown}else return '';
   if(S.inD)q.checkin=S.inD;if(S.outD)q.checkout=S.outD;
-  if(S.budget&&S.budget<400)q.max=Math.round(S.budget);q.minguestrating=3.5;if(o.list)q.viewmode='all';
+  if(S.budget&&S.budget<400)q.max=Math.round(S.budget);if(o.list)q.viewmode='all';
   return 'https://www.stay22.com/embed/gm?'+Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k])}).join('&');
 }
 function s22(){
@@ -1970,7 +2009,7 @@ function extraOk(p){
 function pertinent(){
   if(!S.city||!C[S.city]||C[S.city].ai)return [];
   return candidates().filter(function(p){return p.mode==='diretta'&&!p.ai}).map(function(p){return {p:p,s:score(p)}})
-    .filter(function(x){var s=x.s;return s.fits&&!s.busy&&s.gp<=S.budget*1.1&&!s.miss.length&&(!S.near||s.dnear<=3)&&s.c>=60&&extraOk(x.p)})
+    .filter(function(x){var s=x.s;return s.fits&&!s.busy&&s.gp<=S.budget&&!s.miss.length&&(!S.near||s.dnear<=3)&&s.c>=60&&extraOk(x.p)})
     .sort(function(a,b){return b.s.c-a.s.c}).slice(0,5);
 }
 function whyNot(){
@@ -2009,12 +2048,12 @@ function mxCard(x){
    '<div class="mxa"><button class="btn" type="button" data-mxbook="'+p.id+'">Richiedi e prenota</button><button class="btn ghost" type="button" data-mxsee="'+p.id+'">Dettagli</button></div></div></article>';
 }
 function mxWeb(){
-  var web=P.filter(function(p){return p.web&&p.city===S.city}).slice(0,6);
+  var web=P.filter(function(p){return p.web&&p.webKey===curKey()}).slice(0,6);
   var reasons=whyNot();
   var hh='<div class="mxnone"><p class="mxk">Su Giusto, per ora, no</p><h3>Non ho trovato una struttura iscritta che faccia davvero al caso tuo.</h3><ul>'+reasons.map(function(r){return '<li>'+esc(r.charAt(0).toUpperCase()+r.slice(1))+'.</li>'}).join('')+'</ul>';
-  if(web.length){hh+='<p class="mxk" style="margin-top:14px">Ho cercato sul web</p>'+web.map(function(p){return '<div class="mxweb"><div><b>'+esc(p.name)+'</b> <small>'+esc(p.type)+' · circa '+p.price+' € a notte</small><p>'+esc(p.aiWhy||'Adatta alla tua richiesta.')+(p.aiMiss?' <i>Da sapere: '+esc(p.aiMiss)+'</i>':'')+'</p></div><button class="btn small" type="button" data-mxmap="'+p.id+'">Prezzi e disponibilità</button></div>'}).join('')}
-  else if(SAMPLE&&MX.webRun===curKey()&&MX.webDone!==curKey())hh+='<p class="mxk" style="margin-top:14px">Sto cercando sul web le strutture più adatte…</p>';else if(SAMPLE&&MX.webDone===curKey())hh+='<p class="mxs" style="margin-top:14px">Sul web non ho trovato strutture che conosco con certezza per questa richiesta: guarda la mappa qui sotto, con prezzi e disponibilità aggiornati.</p>';
-  hh+='<p class="mxk" style="margin-top:14px">Sulle altre piattaforme</p><p class="mxs">Qui sotto la mappa di Booking, Expedia e degli altri portali, già filtrata con '+esc((S.city&&C[S.city]?C[S.city].n:S.unknown)||'la tua zona')+', le tue date, '+S.guests+' ospiti, fino a '+S.budget+' € a notte e valutazione degli ospiti da 7 su 10 in su. Tocca «Prezzi e disponibilità» su una struttura suggerita per vederla sulla mappa. Criteri come '+esc(Object.keys(S.prios||{}).map(pname).concat(S.extra||[]).join(', ')||'i tuoi requisiti')+' controllali nella scheda prima di prenotare: lì paghi la commissione del portale.</p>'+
+  if(web.length){hh+='<p class="mxk" style="margin-top:14px">Ho cercato sul web</p>'+web.map(function(p){return '<div class="mxweb"><div><b>'+esc(p.name)+'</b> <small>'+esc(p.type)+(p.price?' · circa '+p.price+' € a notte':'')+(p.url?' · '+esc(p.url.replace(/^https:\/\/(www\.)?/,'').split('/')[0]):'')+'</small><p><b class="mxwhy">Perché te la propongo:</b> '+esc(p.aiWhy||'risponde alla tua richiesta.')+(p.aiMiss?' <i>Da sapere: '+esc(p.aiMiss)+'</i>':'')+'</p></div><div class="mxwb">'+(p.url?'<a class="btn small" target="_blank" rel="noopener" href="'+esc(p.url)+'">Apri la scheda</a>':'')+'<button class="btn small ghost" type="button" data-mxmap="'+p.id+'">Prezzi sulla mappa</button></div></div>'}).join('')}
+  else if(MX.webRun===curKey()&&MX.webDone!==curKey())hh+='<div class="mxload"><span></span><span></span><span></span><p>Sto cercando su tutto il web le strutture che rispondono alla tua richiesta…</p></div>';else if(MX.webDone===curKey())hh+='<p class="mxs" style="margin-top:14px">Sul web non ho trovato strutture che rispondono a tutta la richiesta: guarda la mappa qui sotto, con prezzi e disponibilità aggiornati.</p>';
+  hh+='<p class="mxk" style="margin-top:14px">Sulle altre piattaforme</p><p class="mxs">Qui sotto la mappa di Booking, Expedia e degli altri portali, già filtrata con '+esc((S.city&&C[S.city]?C[S.city].n:S.unknown)||'la tua zona')+', le tue date, '+S.guests+(S.guests===1?' ospite':' ospiti')+', fino a '+S.budget+' € a notte. Tocca «Prezzi sulla mappa» su una struttura per vederla lì. Criteri come '+esc(Object.keys(S.prios||{}).map(pname).concat(S.extra||[]).join(', ')||'i tuoi requisiti')+' controllali nella scheda prima di prenotare: lì paghi la commissione del portale.</p>'+
     '<iframe id="mxs22" title="Alloggi sulle altre piattaforme" loading="lazy" src="'+esc(s22url({list:true}))+'"></iframe>';
   var q=[],sf=shortfall();if(sf.f){if(sf.f.near)q.push('Lascia perdere la distanza da '+S.near.label);if(sf.f.minp)q.push('Alza il budget a '+(Math.ceil(sf.f.minp/5)*5)+' euro a notte');(sf.f.prios||[]).forEach(function(k){q.push('Non mi serve '+pname(k))})}
   if(q.length)hh+='<div class="mxq"><span>Oppure allarga la ricerca su Giusto:</span>'+q.map(function(x){return '<button class="chip" type="button" data-q="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>';
@@ -2034,7 +2073,7 @@ function drawMatch(){
   var a=$('#mxPrev'),b=$('#mxNext');if(a)a.onclick=function(){MX.i--;drawMatch()};if(b)b.onclick=function(){MX.i++;drawMatch()};
   $$('[data-mxbook]',el).forEach(function(x){x.onclick=function(){var id=x.getAttribute('data-mxbook');closeMatch();openBook(id)}});
   $$('[data-mxsee]',el).forEach(function(x){x.onclick=function(){var id=x.getAttribute('data-mxsee');closeMatch();var c=$('#card-'+id);if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}});
-  $$('[data-mxmap]',el).forEach(function(x){x.onclick=function(){var p=byId(x.getAttribute('data-mxmap')),f=$('#mxs22');if(p&&f){f.src=s22url({lat:p.lat,lng:p.lng,zoom:17,list:true});f.scrollIntoView({behavior:'smooth',block:'center'})}}});
+  $$('[data-mxmap]',el).forEach(function(x){x.onclick=function(){var p=byId(x.getAttribute('data-mxmap')),f=$('#mxs22');if(p&&f){f.src=p.noGeo?s22url({address:p.name+', '+(p.town||''),list:true}):s22url({lat:p.lat,lng:p.lng,zoom:17,list:true});f.scrollIntoView({behavior:'smooth',block:'center'})}}});
   $$('[data-q]',el).forEach(function(x){x.onclick=function(){closeMatch();chatSend(x.getAttribute('data-q'))}});
   var d=el.querySelector('.mxdeck');if(d){var sx=null;d.ontouchstart=function(e){sx=e.touches[0].clientX};d.ontouchend=function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(dx<-50&&MX.i<MX.list.length-1){MX.i++;drawMatch()}else if(dx>50&&MX.i>0){MX.i--;drawMatch()}}}
 }
@@ -2042,7 +2081,7 @@ function openMatch(fresh){
   if(!S.city&&!S.unknown){goResults();return}
   var L=pertinent();MX.list=L;MX.none=!L.length;if(fresh)MX.i=0;MX.key=curKey();MX.open=true;
   var tw=$('#tuttoweb');if(tw)tw.hidden=!MX.none;
-  if(MX.none&&SAMPLE&&MX.webRun!==curKey()){MX.webRun=curKey();if(S.city&&C[S.city]&&!C[S.city].ai)aiWeb();else if(S.unknown)aiCity()}
+  if(MX.none&&SAMPLE&&MX.webRun!==curKey()){MX.webRun=curKey();if(SITE)aiWeb();else if(S.city&&C[S.city]&&!C[S.city].ai)aiWeb();else if(S.unknown)aiCity()}
   var el=$('#mx');el.hidden=false;document.body.classList.add('mxon');drawMatch();
   var m=el.querySelector('.mxin');if(m)m.scrollTop=0;
 }
@@ -2054,7 +2093,7 @@ function calcHost(){
   var rev=+$('#rev').value,cur=+$('#cur').value/100;
   $('#revO').textContent=fmt(rev)+' €';$('#curO').textContent=Math.round(cur*100)+'%';
   var M=[{k:'Portale oggi',s:fmt(Math.round(cur*100))+'% sul prenotato',v:rev*cur},{k:'Giusto Start',s:'0 €: 7% totale, 3,5% a tuo carico',v:rev*0.035},{k:'Giusto Pro mensile',s:'17,90 € al mese + 1,5% a tuo carico',v:214.8+rev*0.015},{k:'Giusto Pro annuale',s:'159 € l\'anno + 1,5% a tuo carico',v:159+rev*0.015},{k:'Giusto Business annuale',s:'299 € l\'anno + 0,5% a tuo carico (dal 2° anno)',v:299+rev*0.005}];
-  var best=1;for(var i=2;i<5;i++)if(M[i].v<M[best].v)best=i;
+  var best=1;for(var i=2;i<4;i++)if(M[i].v<M[best].v)best=i;
   var mx=Math.max.apply(null,M.map(function(m){return m.v}));
   $('#models').innerHTML=M.map(function(m,i){var col=i===best?'var(--gain)':(i===0?'var(--line2)':'linear-gradient(90deg,var(--acc2),var(--acc))');return '<div class="mod'+(i===best?' best':'')+'"><div class="t">'+m.k+'<small>'+m.s+'</small></div><div class="track"><div class="fill" style="width:'+(m.v/mx*100)+'%;background:'+col+'"></div></div><b>'+fmt(Math.round(m.v))+' €</b></div>'}).join('');
   var save=Math.max(0,M[0].v-M[best].v);
@@ -2088,7 +2127,7 @@ function payDlg(kind,rid){
   var note='<p class="note" style="margin:0">'+(STRIPE.live?'Pagamento con carta tramite Stripe.':'Pagamento simulato: nessun addebito. Per attivarlo si collega Stripe Connect (vedi Pagamenti e regole).')+'</p>',b;
   if(kind==='annual'||kind==='monthly'||kind==='business'){
     var nm={annual:'Pro annuale',monthly:'Pro mensile',business:'Business annuale'}[kind],ds={annual:'Commissione al 5% (1,5% a te), sito AI, gestionale e strumenti per 12 mesi',monthly:'Commissione al 5% (1,5% a te), sito AI, gestionale e strumenti per un mese',business:'Commissione al 4% (0,5% a te) per 12 mesi, dal 2° anno'}[kind],pr={annual:'159',monthly:'17,90',business:'299'}[kind];
-    b=dlg('<h3>'+nm+'</h3><div><div class="dl"><span>'+ds+'</span><b>'+pr+' €</b></div><div class="dl"><span>IVA</span><b>da aggiungere</b></div></div>'+note+'<div class="acts"><button class="btn" id="pOk" type="button">Conferma (demo)</button><button class="btn ghost" id="pNo" type="button">Annulla</button></div>');
+    b=dlg('<h3>'+nm+'</h3><div><div class="dl"><span>'+ds+'</span><b>'+pr+' €</b></div><div class="dl"><span>IVA</span><b>da aggiungere</b></div></div>'+note+'<div class="acts"><button class="btn" id="pOk" type="button">Conferma</button><button class="btn ghost" id="pNo" type="button">Annulla</button></div>');
     $('#pNo',b).onclick=closeD;
     $('#pOk',b).onclick=function(){HP.plan=kind;saveReq();closeD();renderReq()};
     return;
@@ -2096,13 +2135,13 @@ function payDlg(kind,rid){
   var r=REQ.filter(function(q){return q.id===rid})[0];if(!r)return;
   var hr=HP.plan==='pay'?0.035:(HP.plan==='business'?0.005:0.015),tot=r.tot||0,price=tot/1.035,gfee=tot-price,hfee=price*hr,stripe=tot*0.015+0.25,net=gfee+hfee-stripe,extra=net<3?3-net:0,rec=price-hfee-extra;
   var pct=function(x){return (Math.round(x*1000)/10).toString().replace('.',',')};
-  b=dlg('<h3>Incasso con Stripe</h3><div><div class="dl"><span>L\'ospite paga</span><b>'+fmt(tot,2)+' €</b></div><div class="dl"><span>Prezzo della struttura</span><b>'+fmt(price,2)+' €</b></div><div class="dl"><span>Commissione Giusto (ospite 3,5% + struttura '+pct(hr)+'%)</span><b>'+fmt(gfee+hfee,2)+' €</b></div>'+(extra>0?'<div class="dl"><span>Integrazione al minimo di 3 € netti (a carico della struttura)</span><b>'+fmt(extra,2)+' €</b></div>':'')+'<div class="dl"><span>Stripe (a carico di Giusto)</span><b>'+fmt(stripe,2)+' €</b></div><div class="dl g"><span>Alla struttura</span><b>'+fmt(rec,2)+' €</b></div></div>'+note+'<div class="acts"><button class="btn" id="pOk" type="button">Conferma e incassa (demo)</button><button class="btn ghost" id="pNo" type="button">Annulla</button></div>');
+  b=dlg('<h3>Incasso con Stripe</h3><div><div class="dl"><span>L\'ospite paga</span><b>'+fmt(tot,2)+' €</b></div><div class="dl"><span>Prezzo della struttura</span><b>'+fmt(price,2)+' €</b></div><div class="dl"><span>Commissione Giusto (ospite 3,5% + struttura '+pct(hr)+'%)</span><b>'+fmt(gfee+hfee,2)+' €</b></div>'+(extra>0?'<div class="dl"><span>Integrazione al minimo di 3 € netti (a carico della struttura)</span><b>'+fmt(extra,2)+' €</b></div>':'')+'<div class="dl"><span>Stripe (a carico di Giusto)</span><b>'+fmt(stripe,2)+' €</b></div><div class="dl g"><span>Alla struttura</span><b>'+fmt(rec,2)+' €</b></div></div>'+note+'<div class="acts"><button class="btn" id="pOk" type="button">Conferma e incassa</button><button class="btn ghost" id="pNo" type="button">Annulla</button></div>');
   $('#pNo',b).onclick=closeD;
   $('#pOk',b).onclick=function(){r.paid=1;saveReq();closeD();renderReq()};
 }
 function renderReq(){
   var el=$('#reqList');if(!el)return;
-  var pl=HP.plan,head='<div class="pnote"><b>'+(pl==='annual'?'Pro annuale attivo (demo).':pl==='monthly'?'Pro mensile attivo (demo).':pl==='business'?'Business annuale attivo (demo).':'Start: commissione 7% (demo).')+'</b> '+(pl==='pay'?'Nome e contatti dell\'ospite compaiono dopo il pagamento con Stripe. Con il Pro la commissione scende al 5%, con il Business al 4%.':(pl==='business'?'Commissione al 4%':'Commissione al 5%')+'; nome e contatti compaiono dopo il pagamento con Stripe.')+' '+(pl==='pay'?'<button class="btn small" id="rqMon" type="button" style="margin-left:6px">Pro mensile 17,90 €</button> <button class="btn small ghost" id="rqAnn" type="button">Pro annuale 159 €</button> <button class="btn small ghost" id="rqBus" type="button">Business 299 €</button>':'<button class="linkb" id="rqCancel" type="button">Torna alla commissione</button>')+'</div>';
+  var pl=HP.plan,head='<div class="pnote"><b>'+(pl==='annual'?'Pro annuale attivo.':pl==='monthly'?'Pro mensile attivo.':pl==='business'?'Business annuale attivo.':'Start: commissione 7%.')+'</b> '+(pl==='pay'?'Nome e contatti dell\'ospite compaiono dopo il pagamento con Stripe. Con il Pro la commissione scende al 5%, con il Business al 4%.':(pl==='business'?'Commissione al 4%':'Commissione al 5%')+'; nome e contatti compaiono dopo il pagamento con Stripe.')+' '+(pl==='pay'?'<button class="btn small" id="rqMon" type="button" style="margin-left:6px">Pro mensile 17,90 €</button> <button class="btn small ghost" id="rqAnn" type="button">Pro annuale 159 €</button> <button class="btn small ghost" id="rqBus" type="button">Business 299 €</button>':'<button class="linkb" id="rqCancel" type="button">Torna alla commissione</button>')+'</div>';
   if(!REQ.length){el.innerHTML=head+'<div class="empty"><p>Nessuna richiesta, per ora. Fai una richiesta dalla vista ospite per vedere come arriva.</p><p style="margin-top:12px"><button class="btn small" id="rqGo" type="button">Prova come ospite</button></p></div>';var g=$('#rqGo');if(g)g.onclick=function(){setView('ospite',true)};wire();return}
   el.innerHTML=head+REQ.map(function(r){
     var u=isUnl(r),wa=r.tel?String(r.tel).replace(/[^0-9]/g,''):'';

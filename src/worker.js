@@ -24,6 +24,46 @@ export default {
         return Response.json({ error: limited ? 'Limite giornaliero gratuito raggiunto' : 'AI non disponibile' }, { status: limited ? 429 : 502 });
       }
     }
+    if (url.pathname === '/api/config') {
+      return Response.json({ stay22: env.STAY22_AID || null, search: !!env.TAVILY_API_KEY });
+    }
+    if (url.pathname === '/api/websearch') {
+      if (request.method !== 'POST') return new Response('Metodo non ammesso', { status: 405 });
+      if (!env.TAVILY_API_KEY) return Response.json({ error: 'no_key' }, { status: 503 });
+      let body;
+      try { body = await request.json(); } catch { return Response.json({ error: 'JSON non valido' }, { status: 400 }); }
+      const query = String(body.query || '').slice(0, 300).trim();
+      if (!query) return Response.json({ error: 'query mancante' }, { status: 400 });
+      const req = body.req || {};
+      let results = [];
+      try {
+        const r = await fetch('https://api.tavily.com/search', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.TAVILY_API_KEY },
+          body: JSON.stringify({ query, search_depth: 'basic', max_results: 10, include_answer: false })
+        });
+        if (!r.ok) return Response.json({ error: r.status === 429 || r.status === 432 ? 'Limite di ricerche raggiunto' : 'Ricerca non disponibile' }, { status: 502 });
+        const o = await r.json();
+        results = (o.results || []).map(x => ({ title: String(x.title || '').slice(0, 200), url: String(x.url || ''), content: String(x.content || '').slice(0, 900) })).filter(x => /^https:\/\//.test(x.url));
+      } catch { return Response.json({ error: 'Ricerca non disponibile' }, { status: 502 }); }
+      if (!results.length) return Response.json({ structures: [], query });
+      const prompt = 'Richiesta del viaggiatore: ' + JSON.stringify(req) + '\n\nRisultati di una ricerca web (unica fonte che puoi usare):\n' +
+        results.map((x, i) => '[' + i + '] ' + x.title + '\nURL: ' + x.url + '\n' + x.content).join('\n\n') +
+        '\n\nScegli fino a 6 strutture ricettive SPECIFICHE (un hotel, un B&B, una casa vacanze con il suo nome) che compaiono nei risultati e che rispondono alla richiesta. Valuta ogni requisito parola per parola: luogo, vicinanza, ospiti, budget, priorità e richieste specifiche. Escludi pagine generiche senza il nome di una struttura, strutture in altri luoghi e strutture che contraddicono un requisito. Non inventare: prezzo solo se è scritto nel risultato, altrimenti null. Metti prima quelle che rispondono a tutto. ' +
+        'Rispondi SOLO con JSON: {"structures":[{"name":"nome esatto","type":"tipo","url":"URL del risultato da cui la prendi","price":numero in euro a notte oppure null,"cap":numero di ospiti se scritto oppure null,"tags":["silenzio","vista","centro","animali","parcheggio","wifi","bambini","giardino"] solo quelli confermati dal testo,"why":"una frase concreta e interessante: quale requisito del viaggiatore soddisfa, citando ciò che dice il risultato","miss":"cosa non è confermato o manca, oppure null","where":"Booking, Airbnb, Expedia o sito ufficiale"}]}. Se nessuna struttura va bene: {"structures":[]}.';
+      try {
+        const out = await env.AI.run(MODEL, { messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: prompt }], max_tokens: 1600, temperature: 0.1 });
+        let t = typeof out.response === 'string' ? out.response : JSON.stringify(out.response ?? '');
+        t = t.replace(/```(?:json)?/gi, '');
+        const a = t.indexOf('{'), b = t.lastIndexOf('}');
+        const parsed = a > -1 && b > a ? JSON.parse(t.slice(a, b + 1)) : { structures: [] };
+        const okUrls = new Set(results.map(x => x.url));
+        const structures = (parsed.structures || []).filter(s => s && s.name && okUrls.has(s.url)).slice(0, 6);
+        return Response.json({ structures, query });
+      } catch {
+        return Response.json({ structures: [], query, error: 'lettura dei risultati non riuscita' });
+      }
+    }
     return env.ASSETS.fetch(request);
   }
 };
