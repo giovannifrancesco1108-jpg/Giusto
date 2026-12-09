@@ -1777,7 +1777,7 @@ function openAcct(role){
 }
 
 /* ---------- AI (solo dove disponibile) ---------- */
-var AIERR={not_granted:'Permesso negato: resta attiva la ricerca senza AI.',rate_limited:'Troppe richieste, riprova tra poco.',sampling_disabled:'Claude non è disponibile su questo account.',upstream_error:'Servizio momentaneamente non raggiungibile.',invalid_json:'Risposta non leggibile, riprova.'};
+var AIERR={unavailable:'L\'AI non è raggiungibile ora: uso la ricerca senza AI.',bad_json:'Risposta non leggibile, riprova.',not_granted:'Permesso negato: resta attiva la ricerca senza AI.',rate_limited:'Troppe richieste, riprova tra poco.',sampling_disabled:'Claude non è disponibile su questo account.',upstream_error:'Servizio momentaneamente non raggiungibile.',invalid_json:'Risposta non leggibile, riprova.'};
 function aiMsg(e){return AIERR[e&&e.code]||'Non è stato possibile completare la richiesta.'}
 function setNear(v){
   if(!v){S.near=null;S.nearText=null;render();return}
@@ -1917,7 +1917,7 @@ function aiCity(){
     });
     S.city=key;S.unknown=null;S.place=null;S.zone=null;autoBudget();buildChips();render();st.textContent='Suggerite da Claude: verifica sempre prima di prenotare. Prezzi indicativi.';
   })
-  .catch(function(e){st.textContent=aiMsg(e)}).then(function(){var b=$('#aiCity');if(b)b.disabled=false});
+  .catch(function(e){st.textContent=aiMsg(e)}).then(function(){var b=$('#aiCity');if(b)b.disabled=false;MX.webDone=curKey();refreshMatch()});
 }
 
 var wctl=0;
@@ -1941,7 +1941,7 @@ function aiWeb(){
     render();
     st.textContent=added?('Claude ha trovato '+added+' strutture sul web, aggiunte ai risultati con l\'etichetta «Suggerita da Claude». Prezzi indicativi: verifica disponibilità e prezzo prima di prenotare.'):'Claude non conosce con certezza altre strutture adatte qui. Prova ad allargare la zona o il budget.';
   })
-  .catch(function(e){st.textContent=aiMsg(e)}).then(function(){btn.disabled=false});
+  .catch(function(e){st.textContent=aiMsg(e)}).then(function(){btn.disabled=false;MX.webDone=curKey();refreshMatch()});
 }
 /* ---------- Stay22: alloggi su tutto il web ---------- */
 var STAY22_AID='demo_affiliate_id'; /* sostituisci con il tuo codice affiliato Stay22 (hub.stay22.com) */
@@ -2013,7 +2013,7 @@ function mxWeb(){
   var reasons=whyNot();
   var hh='<div class="mxnone"><p class="mxk">Su Giusto, per ora, no</p><h3>Non ho trovato una struttura iscritta che faccia davvero al caso tuo.</h3><ul>'+reasons.map(function(r){return '<li>'+esc(r.charAt(0).toUpperCase()+r.slice(1))+'.</li>'}).join('')+'</ul>';
   if(web.length){hh+='<p class="mxk" style="margin-top:14px">Ho cercato sul web</p>'+web.map(function(p){return '<div class="mxweb"><div><b>'+esc(p.name)+'</b> <small>'+esc(p.type)+' · circa '+p.price+' € a notte</small><p>'+esc(p.aiWhy||'Adatta alla tua richiesta.')+(p.aiMiss?' <i>Da sapere: '+esc(p.aiMiss)+'</i>':'')+'</p></div><button class="btn small" type="button" data-mxmap="'+p.id+'">Prezzi e disponibilità</button></div>'}).join('')}
-  else if(SAMPLE&&MX.webRun===curKey())hh+='<p class="mxk" style="margin-top:14px">Sto cercando sul web le strutture più adatte…</p>';
+  else if(SAMPLE&&MX.webRun===curKey()&&MX.webDone!==curKey())hh+='<p class="mxk" style="margin-top:14px">Sto cercando sul web le strutture più adatte…</p>';else if(SAMPLE&&MX.webDone===curKey())hh+='<p class="mxs" style="margin-top:14px">Sul web non ho trovato strutture che conosco con certezza per questa richiesta: guarda la mappa qui sotto, con prezzi e disponibilità aggiornati.</p>';
   hh+='<p class="mxk" style="margin-top:14px">Sulle altre piattaforme</p><p class="mxs">Qui sotto la mappa di Booking, Expedia e degli altri portali, già filtrata con '+esc((S.city&&C[S.city]?C[S.city].n:S.unknown)||'la tua zona')+', le tue date, '+S.guests+' ospiti, fino a '+S.budget+' € a notte e valutazione degli ospiti da 7 su 10 in su. Tocca «Prezzi e disponibilità» su una struttura suggerita per vederla sulla mappa. Criteri come '+esc(Object.keys(S.prios||{}).map(pname).concat(S.extra||[]).join(', ')||'i tuoi requisiti')+' controllali nella scheda prima di prenotare: lì paghi la commissione del portale.</p>'+
     '<iframe id="mxs22" title="Alloggi sulle altre piattaforme" loading="lazy" src="'+esc(s22url({list:true}))+'"></iframe>';
   var q=[],sf=shortfall();if(sf.f){if(sf.f.near)q.push('Lascia perdere la distanza da '+S.near.label);if(sf.f.minp)q.push('Alza il budget a '+(Math.ceil(sf.f.minp/5)*5)+' euro a notte');(sf.f.prios||[]).forEach(function(k){q.push('Non mi serve '+pname(k))})}
@@ -2347,13 +2347,27 @@ function hostPane(k){
   rawView(location.hash==='#host'?'host':'ospite',false);animOK=true;watchTabs();
   $$('#lmTog button').forEach(function(b){b.onclick=function(){setLm(b.getAttribute('data-lm'))}});
   window.addEventListener('popstate',function(){var v=location.hash==='#host'?'host':'ospite';if(v!==curMode){animOK=false;rawView(v,false);animOK=true;window.scrollTo(0,0)}});
-  var pr=window.claude&&window.claude.use?window.claude.use('sample'):null;
-  if(pr&&pr.then)pr.then(function(s){
+  function onAI(s){
     if(!s)return;SAMPLE=s;
-        $('#aiList').hidden=false;$('#aiList').onclick=aiList;var aw=$('#aiWeb');if(aw){aw.hidden=false;aw.onclick=aiWeb}
+    $('#aiList').hidden=false;$('#aiList').onclick=aiList;var aw=$('#aiWeb');if(aw){aw.hidden=false;aw.onclick=aiWeb}
     if(SAMPLE.limits)SAMPLE.limits().then(function(l){IMGOK=!!(l&&l.images);$('#edAiCrop').hidden=!IMGOK}).catch(function(){});
     if(!S.city)render();else{explainAll();updX()}
-  }).catch(function(){});
+  }
+  function parseJ(t){t=String(t||'').replace(/```(?:json)?/gi,'');var a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));if(a<0||b<a)throw {code:'bad_json',message:'risposta non valida'};return JSON.parse(t.slice(a,b+1))}
+  function siteAI(){
+    var f=function(input,opts){opts=opts||{};
+      return fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input:input}),signal:opts.signal})
+      .then(function(r){if(!r.ok)throw {code:r.status===429?'rate_limited':'unavailable',message:'AI non disponibile ('+r.status+')'};return r.json()})
+      .then(function(o){var t=String(o.text||'');if(opts.onText)opts.onText({text:t,delta:t});return {text:t,truncated:false}})};
+    f.json=function(input,opts){var add='\n\nRispondi SOLO con JSON valido, senza testo prima o dopo e senza commenti.';
+      if(Array.isArray(input)){input=input.slice();var l=input[input.length-1];input[input.length-1]={role:l.role,content:l.content+add}}else input=String(input)+add;
+      return f(input,opts).then(function(r){return parseJ(r.text)})};
+    f.limits=function(){return Promise.resolve({images:false})};
+    return f;
+  }
+  var pr=window.claude&&window.claude.use?window.claude.use('sample'):null;
+  if(pr&&pr.then)pr.then(function(s){onAI(s)}).catch(function(){});
+  else if(/^https?:$/.test(location.protocol))onAI(siteAI());
 })();
 })();
 </script>
