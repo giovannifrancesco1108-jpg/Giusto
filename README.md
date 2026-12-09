@@ -2,9 +2,10 @@
 
 Sito e app di Giusto, l'aggregatore di alloggi con intelligenza artificiale: **giustohome.com**.
 
-- `index.html`: l'app completa (ospite e host), in un solo file.
-- Pubblicata con Cloudflare Pages collegato a questo repository: ogni modifica su `main` va online da sola.
-- Impostazioni di build su Cloudflare: nessun comando di build, cartella di output `/`.
+- `public/index.html`: l'app completa (ospite e host), in un solo file.
+- `wrangler.jsonc`: dice a Cloudflare di pubblicare la cartella `public`.
+- Pubblicata con un Worker di Cloudflare collegato a questo repository: ogni modifica su `main` va online da sola.
+- Su Cloudflare: comando di build vuoto, comando di deploy `npx wrangler deploy`.
 
 Da completare prima del lancio pubblico:
 - codice affiliato Stay22 (`STAY22_AID` in `index.html`);
