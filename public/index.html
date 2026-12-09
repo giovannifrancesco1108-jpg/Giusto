@@ -576,7 +576,7 @@ body.mxon{overflow:hidden}
   </div>
   <div class="panel find">
     <div class="quick">
-      <div class="qf qwhere"><label class="l" for="where">Dove vuoi andare</label><input type="text" id="where" list="citylist" autocomplete="off" placeholder="Città, zona o paese: es. Roma, Lecce, Castel Gandolfo"><datalist id="citylist"></datalist></div>
+      <div class="qf qwhere"><label class="l" for="where">Dove vuoi andare</label><input type="text" id="where" list="citylist" autocomplete="off" placeholder="Città, zona o paese. Vuoto: meta a sorpresa 🎲"><datalist id="citylist"></datalist></div>
       <div class="qf"><label class="l" for="din">Arrivo</label><input type="date" id="din"></div>
       <div class="qf"><label class="l" for="dout">Partenza</label><input type="date" id="dout"></div>
       <div class="qf"><div class="rv"><label class="l" for="budget">Budget a notte</label><output id="budgetO">80 €</output></div><input type="range" id="budget" min="20" max="400" step="5" value="80"></div>
@@ -945,7 +945,7 @@ body.mxon{overflow:hidden}
 </div>
 
 <footer>
-  <span><span id="ftSim">Le strutture trovate sul web non sono partner di Giusto: prezzo e disponibilità si verificano sulla loro scheda.</span> Il pagamento online con Stripe si attiva con il lancio: oggi nessun addebito.</span>
+  <span>Elenco dei comuni: dati ISTAT (CC BY 3.0 IT). Mappe: © OpenStreetMap. <span id="ftSim">Le strutture trovate sul web non sono partner di Giusto: prezzo e disponibilità si verificano sulla loro scheda.</span> Il pagamento online con Stripe si attiva con il lancio: oggi nessun addebito.</span>
   <span>I ricavi (commissione 7%, Pro 17,90 € al mese o 159 € all'anno al 5%, Business 34,99 € al mese o 299 € all'anno al 4%, almeno 3 € netti a prenotazione, sponsorizzazioni, 12% una tantum sugli affitti 1–6 mesi a carico dell'host) sono da verificare nel pilota. I dati dell'account restano solo nel tuo browser.</span>
   <span class="flinks"><button class="linkb" type="button" data-terms="guest">Termini per gli ospiti</button><button class="linkb" type="button" data-terms="host">Termini per gli host</button><button class="linkb" type="button" data-terms="privacy">Informativa privacy</button></span>
 </footer>
@@ -1394,7 +1394,7 @@ function buildChips(){
   chipRow($('#prioChips'),PRIOS,function(k){return !!S.prios[k]},function(k){if(S.prios[k])delete S.prios[k];else S.prios[k]=1;buildChips();render()});
   $('#guests').value=S.guests;$('#guestsO').textContent=S.guests;$('#budget').value=S.budget;$('#budgetO').textContent=S.budget+' €';
   $('#din').value=S.inD;$('#dout').value=S.outD;$('#din').min=S.minD;$('#dout').min=S.inD;
-  var c=S.city?C[S.city]:null;$('#where').value=c?c.n:(S.unknown||'');$('#near').value=S.near?S.near.label:(S.nearText||'');
+  var c=S.city?C[S.city]:null;$('#where').value=S.said.city?(c?c.n:(S.unknown||'')):'';$('#near').value=S.near?S.near.label:(S.nearText||'');
   var zs=S.city&&ZONES[S.city]?ZONES[S.city]:[],zsel=$('#zone');
   zsel.innerHTML='<option value="">'+(zs.length?'Tutte le zone':(S.city?'Nessuna zona in elenco':'Scegli prima dove'))+'</option>'+zs.map(function(z){return '<option value="'+esc(z[0])+'">'+esc(zshort(z[0]))+'</option>'}).join('');
   zsel.disabled=!zs.length;zsel.value=S.zone||'';
@@ -1450,6 +1450,7 @@ function applyParsed(o,merge){
   var changed=false;
   if(o.replace){S.near=null;S.nearText=null;S.zone=null;S.prios={}}
   if(o.drop){if(o.drop.near){S.near=null;S.nearText=null;S.zone=null}if(o.drop.budget){S.budget=400;S.said.budget=true}if(o.drop.allPrios)S.prios={};(o.drop.prios||[]).forEach(function(k){delete S.prios[k]})}
+  if(o.city||o.unknown)S.said.city=true;
   if(o.city&&o.city!==S.city){S.city=o.city;S.unknown=null;S.place=null;S.zone=null;changed=true;if(merge)S.prios={}}
   else if(o.city){S.unknown=null;S.place=null}
   else if(o.unknown){S.city=null;S.unknown=o.unknown;S.place=o.place||null;S.zone=null}
@@ -2118,7 +2119,27 @@ function drawMatch(){
   $$('[data-q]',el).forEach(function(x){x.onclick=function(){closeMatch();chatSend(x.getAttribute('data-q'))}});
   var d=el.querySelector('.mxdeck');if(d){var sx=null;d.ontouchstart=function(e){sx=e.touches[0].clientX};d.ontouchend=function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(dx<-50&&MX.i<MX.list.length-1){MX.i++;drawMatch()}else if(dx>50&&MX.i>0){MX.i--;drawMatch()}}}
 }
+var COMUNI={};
+function loadComuni(){if(loadComuni.d)return;loadComuni.d=1;
+  fetch('/comuni.txt').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var have={};$$('#citylist option').forEach(function(o){have[o.value]=1});var out=[];
+    t.split(';').forEach(function(s){var a=s.split('|');if(a.length<4)return;var c={n:a[0],pr:a[1],prov:a[2],reg:a[3]};COMUNI[a[0]+' ('+a[1]+')']=c;if(!COMUNI[a[0]])COMUNI[a[0]]=c;if(!have[a[0]])out.push('<option value="'+esc(a[0]+' ('+a[1]+')')+'">')});
+    $('#citylist').insertAdjacentHTML('beforeend',out.join(''));
+  }).catch(function(){});
+}
+function geoPlace(name,cm){
+  var q=name+(cm?', '+cm.prov+', '+cm.reg:'')+', Italia';
+  fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=it&q='+encodeURIComponent(q)).then(function(r){return r.json()}).then(function(a){
+    if(!a||!a[0]||S.unknown!==name)return;S.place={n:name,reg:cm?cm.reg:(S.place&&S.place.reg)||'',lat:+a[0].lat,lng:+a[0].lon};render();refreshMatch();
+  }).catch(function(){});
+}
+function surprise(){
+  var ks=Object.keys(C).filter(function(k){return !C[k].ai}),k=ks[Math.floor(Math.random()*ks.length)];
+  S.said.city=true;S.city=k;S.unknown=null;S.place=null;S.zone=null;S.near=null;S.nearText=null;autoBudget();buildChips();render();
+  CH.push({r:'a',t:'Non mi hai detto dove: ti propongo una meta a sorpresa, '+C[k].n+' 🎲. Se preferisci un altro posto scrivilo in «Dove vuoi andare».'});drawChat();
+}
 function openMatch(fresh){
+  if(!S.said.city)surprise();
   if(!S.city&&!S.unknown){goResults();return}
   var L=pertinent();MX.list=L;MX.none=!L.length||!!MX.force;if(fresh){MX.i=0;MX.wi=0}MX.key=curKey();MX.open=true;
   var tw=$('#tuttoweb');if(tw)tw.hidden=!MX.none;
@@ -2399,7 +2420,7 @@ function hostPane(k){
   $('#budget').oninput=function(){S.budget=+this.value;$('#budgetO').textContent=this.value+' €';render()};
   $('#din').onchange=function(){if(!this.value)return;S.inD=this.value<S.minD?S.minD:this.value;if(dn(S.outD)<=dn(S.inD))S.outD=iso(dn(S.inD)+2);buildChips();render()};
   $('#dout').onchange=function(){if(!this.value)return;S.outD=dn(this.value)<=dn(S.inD)?iso(dn(S.inD)+1):this.value;buildChips();render()};
-  $('#where').onchange=function(){var v=this.value.trim();if(!v)return;var o=parseText(v,true),r={city:o.city,zone:o.zone,place:o.place,unknown:o.unknown};applyParsed(r,false)};
+  $('#where').onfocus=loadComuni;$('#where').onchange=function(){var v=this.value.trim();if(!v)return;S.said.city=true;var cm=COMUNI[v]||COMUNI[v.replace(/\s*\([A-Z]{2}\)$/,'')];v=v.replace(/\s*\([A-Z]{2}\)$/,'');var o=parseText(v,true),r={city:o.city,zone:o.zone,place:o.place,unknown:o.unknown};if(!r.city&&!r.place&&cm){r.unknown=cm.n;r.place={n:cm.n,reg:cm.reg}}applyParsed(r,false);if(S.unknown&&(!S.place||typeof S.place.lat!=='number'))geoPlace(S.unknown,cm)};
   $('#zone').onchange=function(){S.zone=this.value||null;render()};
   $('#showBusy').onchange=function(){S.showBusy=this.checked;render()};
   $('#parseBtn').onclick=function(){MX.force=false;chatSend()};
