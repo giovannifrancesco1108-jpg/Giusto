@@ -18,8 +18,73 @@ async function ogImage(u) {
   } catch { return null; }
 }
 
-export default {
-  async fetch(request, env) {
+
+// ---------- sicurezza, annunci pubblici, sitemap ----------
+const SEC = {
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'x-frame-options': 'DENY',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(self), payment=(self "https://checkout.stripe.com")',
+  'strict-transport-security': 'max-age=31536000; includeSubDomains'
+};
+function withSec(res, extra) {
+  const r = new Response(res.body, res);
+  for (const [k, v] of Object.entries(SEC)) if (!r.headers.has(k)) r.headers.set(k, v);
+  if (extra) for (const [k, v] of Object.entries(extra)) r.headers.set(k, v);
+  return r;
+}
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clip = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n);
+const HITS = new Map();
+function limited(ip, max, ms) {
+  const now = Date.now(), a = (HITS.get(ip) || []).filter(t => now - t < ms);
+  a.push(now); HITS.set(ip, a);
+  if (HITS.size > 5000) HITS.clear();
+  return a.length > max;
+}
+async function db(env) {
+  if (!env.DB) return null;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS listings (id TEXT PRIMARY KEY, created INTEGER NOT NULL, data TEXT NOT NULL)').run();
+  return env.DB;
+}
+function cleanListing(b) {
+  const d = {
+    name: clip(b.name, 90), city: clip(b.city, 80), type: clip(b.type, 40),
+    guests: Math.max(1, Math.min(16, parseInt(b.guests, 10) || 2)),
+    price: Math.max(0, Math.min(5000, Math.round(+b.price || 0))),
+    desc: clip(b.desc, 2500), cin: clip(b.cin, 40).toUpperCase(),
+    tags: Array.isArray(b.tags) ? b.tags.slice(0, 12).map(t => clip(t, 40)).filter(Boolean) : []
+  };
+  const ph = typeof b.photo === 'string' ? b.photo : '';
+  if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(ph) && ph.length < 400000) d.photo = ph;
+  return d;
+}
+function listingPage(id, d) {
+  const url = 'https://giustohome.com/s/' + encodeURIComponent(id);
+  const ld = { '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: d.name, url, description: d.desc || undefined,
+    address: { '@type': 'PostalAddress', addressLocality: d.city, addressCountry: 'IT' }, petsAllowed: d.tags.some(t => /animal/i.test(t)) || undefined };
+  if (d.price) ld.priceRange = 'da ' + d.price + ' € a notte';
+  const jsonld = JSON.stringify(ld).replace(/</g, '\\u003c');
+  const title = d.name + ' – ' + d.type + ' a ' + d.city + ' | Giusto';
+  return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>' + esc(title) + '</title><meta name="description" content="' + esc((d.desc || d.type + ' a ' + d.city + ' per ' + d.guests + ' ospiti, su Giusto.').slice(0, 155)) + '">' +
+    '<link rel="canonical" href="' + url + '"><meta property="og:title" content="' + esc(title) + '"><meta property="og:type" content="website"><meta property="og:url" content="' + url + '">' +
+    '<script type="application/ld+json">' + jsonld + '</script>' +
+    '<style>body{margin:0;font:16.5px/1.6 system-ui,sans-serif;background:#f0f5f1;color:#1c2a26}main{max-width:760px;margin:0 auto;padding:20px}' +
+    '.c{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 34px rgba(30,70,60,.12)}.ph{aspect-ratio:16/9;background:linear-gradient(135deg,#7FDCC4,#30B898);display:grid;place-items:center;font-size:56px}' +
+    '.ph img{width:100%;height:100%;object-fit:cover;display:block}.b{padding:20px}h1{font-size:30px;line-height:1.1;margin:0 0 6px}.m{color:#58695f}.t{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}' +
+    '.t span{background:#e4f6f0;color:#1E8A70;border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}a.btn{display:inline-block;background:#30B898;color:#08241c;font-weight:800;text-decoration:none;padding:13px 20px;border-radius:16px;margin-top:12px}' +
+    'header{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-weight:800;font-size:20px}header a{color:#16324D;text-decoration:none}small{color:#58695f}</style></head><body><main>' +
+    '<header><a href="/">Giusto</a></header><article class="c"><div class="ph">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="' + esc(d.name) + '">' : '🏡') + '</div><div class="b">' +
+    '<h1>' + esc(d.name) + '</h1><p class="m">' + esc(d.type) + ' · ' + esc(d.city) + ' · fino a ' + d.guests + ' ospiti</p>' +
+    (d.tags.length ? '<div class="t">' + d.tags.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>' : '') +
+    (d.desc ? '<p>' + esc(d.desc).replace(/\n/g, '<br>') + '</p>' : '') +
+    (d.price ? '<p><b>Da ' + d.price + ' € a notte</b> <small>(prezzo indicativo: il totale lo vedi prima di pagare)</small></p>' : '') +
+    (d.cin ? '<p><small>CIN ' + esc(d.cin) + '</small></p>' : '') +
+    '<a class="btn" href="/#cerca">Chiedi le date su Giusto</a></div></article><p><small>Annuncio pubblicato dall\'host su Giusto. Contratto di soggiorno tra host e ospite; pagamento con carta su Giusto.</small></p></main></body></html>';
+}
+
+async function handle(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/ai') {
       if (request.method !== 'POST') return new Response('Metodo non ammesso', { status: 405 });
@@ -85,6 +150,60 @@ export default {
         return Response.json({ structures: [], query, error: 'lettura dei risultati non riuscita' });
       }
     }
+    if (url.pathname === '/api/listings') {
+      const base = await db(env);
+      if (request.method === 'GET') {
+        if (!base) return Response.json({ listings: [] });
+        const { results } = await base.prepare('SELECT id, created, data FROM listings ORDER BY created DESC LIMIT 60').all();
+        return Response.json({ listings: results.map(r => { const d = JSON.parse(r.data); delete d.photo; return { id: r.id, ...d }; }) });
+      }
+      if (request.method !== 'POST') return new Response('Metodo non ammesso', { status: 405 });
+      const origin = request.headers.get('origin');
+      if (origin && new URL(origin).host !== url.host) return Response.json({ error: 'origine non ammessa' }, { status: 403 });
+      const ip = request.headers.get('cf-connecting-ip') || 'x';
+      if (limited(ip, 8, 3600e3)) return Response.json({ error: 'troppe richieste' }, { status: 429 });
+      const len = +request.headers.get('content-length') || 0;
+      if (len > 500000) return Response.json({ error: 'troppo grande' }, { status: 413 });
+      let b; try { b = await request.json(); } catch { return Response.json({ error: 'JSON non valido' }, { status: 400 }); }
+      const d = cleanListing(b || {});
+      if (!d.name || !d.city || !d.cin) return Response.json({ error: 'dati mancanti' }, { status: 400 });
+      if (!base) return Response.json({ error: 'db' }, { status: 503 });
+      const slug = (d.name + '-' + d.city).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+      const id = slug + '-' + crypto.randomUUID().slice(0, 6);
+      await base.prepare('INSERT INTO listings (id, created, data) VALUES (?, ?, ?)').bind(id, Date.now(), JSON.stringify(d)).run();
+      return Response.json({ id });
+    }
+    if (url.pathname === '/api/checkout') {
+      return Response.json({ error: 'presto' }, { status: 503 });
+    }
+    if (url.pathname.startsWith('/s/')) {
+      const id = decodeURIComponent(url.pathname.slice(3)).replace(/[^a-z0-9-]/g, '').slice(0, 80);
+      const base = await db(env);
+      const row = base && id ? await base.prepare('SELECT data FROM listings WHERE id = ?').bind(id).first() : null;
+      if (!row) return new Response('<!doctype html><html lang="it"><meta charset="utf-8"><title>Annuncio non trovato | Giusto</title><meta name="robots" content="noindex"><p style="font:18px system-ui;padding:30px">Questo annuncio non c\'è (o non c\'è più). <a href="/">Torna su Giusto</a></p>', { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
+      return new Response(listingPage(id, JSON.parse(row.data)), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+    }
+    if (url.pathname === '/sitemap.xml') {
+      const base = await db(env);
+      let rows = [];
+      if (base) rows = (await base.prepare('SELECT id, created FROM listings ORDER BY created DESC LIMIT 5000').all()).results;
+      const x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://giustohome.com/</loc><changefreq>daily</changefreq></url>\n' +
+        rows.map(r => '<url><loc>https://giustohome.com/s/' + esc(r.id) + '</loc><lastmod>' + new Date(r.created).toISOString().slice(0, 10) + '</lastmod></url>').join('\n') + '\n</urlset>';
+      return new Response(x, { headers: { 'content-type': 'application/xml; charset=utf-8' } });
+    }
     return env.ASSETS.fetch(request);
+}
+
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'none'; upgrade-insecure-requests";
+
+export default {
+  async fetch(request, env) {
+    try {
+      const res = await handle(request, env);
+      const ct = res.headers.get('content-type') || '';
+      return withSec(res, /text\/html/.test(ct) ? { 'content-security-policy': CSP } : null);
+    } catch (e) {
+      return withSec(Response.json({ error: 'errore interno' }, { status: 500 }));
+    }
   }
 };

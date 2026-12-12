@@ -19,3 +19,22 @@ r=await w.fetch(post('/api/websearch',{query:'b&b'}),mkEnv('x',''));t('web: senz
 r=await w.fetch(post('/api/websearch',{query:''}),mkEnv('x'));t('web: query vuota → 400',r.status===400);
 globalThis.TMODE='429';r=await w.fetch(post('/api/websearch',{query:'b'}),mkEnv('x'));t('web: Tavily esaurito → 502',r.status===502);
 console.log(`\n${ok} ok, ${fail} falliti`);
+// annunci pubblici, sicurezza
+const rows=new Map();
+const fakeDB={prepare:(q)=>{const st={args:[],bind:(...a)=>{st.args=a;return st},run:async()=>{if(/^INSERT/.test(q))rows.set(st.args[0],{id:st.args[0],created:st.args[1],data:st.args[2]});return {}},
+  first:async()=>rows.get(st.args[0])||null,all:async()=>({results:[...rows.values()]})};return st}};
+const envDB={...mkEnv(''),DB:fakeDB};
+r=await w.fetch(new Request('https://g.com/'),mkEnv(''));t('header di sicurezza',r.headers.get('x-content-type-options')==='nosniff'&&!!r.headers.get('strict-transport-security'));
+r=await w.fetch(post('/api/listings',{name:'Casa <script>alert(1)</script>',city:'Roma',cin:'IT058091C2ABCDEF12',desc:'bella"><img src=x onerror=alert(1)>',guests:99,price:-4,photo:'javascript:alert(1)'}),envDB);j=await r.json();
+t('annuncio pubblicato',r.status===200&&!!j.id,JSON.stringify(j));
+const d0=JSON.parse(rows.get(j.id).data);t('annuncio ripulito',d0.guests===16&&d0.price===0&&!d0.photo);
+r=await w.fetch(new Request('https://g.com/s/'+j.id),envDB);let h=await r.text();
+t('pagina annuncio senza XSS',r.status===200&&!h.includes('<script>alert')&&!h.includes('<img src=x')&&h.includes('LodgingBusiness'));
+t('pagina annuncio con CSP',!!r.headers.get('content-security-policy'));
+r=await w.fetch(new Request('https://g.com/s/nessuno'),envDB);t('annuncio inesistente → 404',r.status===404);
+r=await w.fetch(post('/api/listings',{name:'x',city:'Roma',cin:'A'}),mkEnv(''));t('senza database → db',(await r.json()).error==='db');
+r=await w.fetch(post('/api/listings',{city:'Roma'}),envDB);t('dati mancanti → 400',r.status===400);
+r=await w.fetch(new Request('https://g.com/api/listings',{method:'POST',headers:{origin:'https://cattivo.com'},body:'{}'}),envDB);t('altra origine → 403',r.status===403);
+r=await w.fetch(new Request('https://g.com/sitemap.xml'),envDB);h=await r.text();t('sitemap con annunci',h.includes('/s/'+j.id));
+r=await w.fetch(new Request('https://g.com/api/listings'),envDB);t('elenco senza foto',(await r.json()).listings.length===1);
+console.log(`\n${ok} ok, ${fail} falliti (totale)`);

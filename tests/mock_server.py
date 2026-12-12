@@ -15,6 +15,8 @@ class H(http.server.SimpleHTTPRequestHandler):
         if m=='slow': time.sleep(4)
         if m=='err': return self.j({'error':'x'},500)
         if m=='garbage': return self.j(b'<<<not json',200)
+        if self.path=='/api/listings': return self.j({'id':'casa-del-lago-roma-abc123'})
+        if self.path=='/api/checkout': return self.j({'error':'presto'},503)
         if self.path=='/api/websearch':
             if m=='empty': return self.j({'structures':[]})
             return self.j({'structures':[{'name':'B&B Lilla al Lago <b>x</b>','type':'B&B','url':'https://www.example.it/lilla','price':45,'cap':2,'tags':['animali'],'image':'https://picsum.photos/600/400','why':'Accetta cani <img src=x onerror=window.__x=1>','miss':None,'where':'sito ufficiale'},{'name':'Casa Due','type':'Casa','url':'https://www.example.it/2','price':None,'cap':None,'tags':[],'why':'Seconda.','miss':'Parete non confermata','where':'Booking'},{'name':'Troppo cara','type':'Hotel','url':'https://x.it','price':900,'cap':2,'why':'no','where':'Booking'}]})
