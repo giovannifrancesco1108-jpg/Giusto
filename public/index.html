@@ -1060,7 +1060,7 @@ body.mxon{overflow:hidden}
 <footer>
   <span>Elenco dei comuni: dati ISTAT (CC BY 3.0 IT). Mappe: © OpenStreetMap. <span id="ftSim">Le strutture trovate sul web non sono partner di Giusto: prezzo e disponibilità si verificano sulla loro scheda.</span> Il pagamento online con Stripe si attiva con il lancio: oggi nessun addebito.</span>
   <span>I ricavi (commissione 7%, Pro 17,90 € al mese o 159 € all'anno al 5%, Business 34,99 € al mese o 299 € all'anno al 4%, almeno 3 € netti a prenotazione, sponsorizzazioni, 12% una tantum sugli affitti 1–6 mesi a carico dell'host) sono da verificare nel pilota. I dati dell'account restano solo nel tuo browser.</span>
-  <span class="flinks"><button class="linkb" type="button" id="ckPref">Preferenze cookie</button><button class="linkb" type="button" data-terms="guest">Termini per gli ospiti</button><button class="linkb" type="button" data-terms="host">Termini per gli host</button><button class="linkb" type="button" data-terms="privacy">Informativa privacy</button></span>
+  <span class="flinks"><button class="linkb" type="button" id="ckPref">Preferenze cookie</button><button class="linkb" type="button" data-terms="cookie">Cookie</button><button class="linkb" type="button" data-terms="guest">Termini per gli ospiti</button><button class="linkb" type="button" data-terms="host">Termini per gli host</button><button class="linkb" type="button" data-terms="privacy">Informativa privacy</button></span>
 </footer>
 </main>
 
@@ -1693,7 +1693,7 @@ function render(){try{setTimeout(s22,0);setTimeout(refreshMatch,0)}catch(e){}
       act='<a class="btn" href="'+directLink(p)+'" target="_blank" rel="noopener">'+directLabel(p)+'</a>';
     }
     var badge=(p.real||p.photo)?'Foto dell\'host':'Immagine illustrativa';
-    return '<article class="res" id="card-'+p.id+'" data-id="'+p.id+'"><div class="th" data-ph="'+p.id+'"><img alt="'+esc(p.alts&&p.alts[0]||'')+'" src="'+p.img+'"><span class="badge">'+badge+'</span>'+(p.photos&&p.photos.length>1?'<span class="cnt">1/'+p.photos.length+'</span>':'')+(x.sp?'<span class="best sp">Sponsorizzato</span>':(i===0?'<span class="best">La più adatta a te</span>':''))+'<span class="pin">'+(i+1)+'</span></div>'+
+    return '<article class="res" id="card-'+p.id+'" data-id="'+p.id+'" data-pr="'+(p.mode==='diretta'?gp:p.price)+'" data-km="'+(s.dnear!=null?s.dnear:dist).toFixed(2)+'" data-sc="'+s.c+'" data-busy="'+(s.busy?1:0)+'" data-sp="'+(x.sp?1:0)+'"><div class="th" data-ph="'+p.id+'"><img alt="'+esc(p.alts&&p.alts[0]||'')+'" src="'+p.img+'"><span class="badge">'+badge+'</span>'+(p.photos&&p.photos.length>1?'<span class="cnt">1/'+p.photos.length+'</span>':'')+(x.sp?'<span class="best sp">Sponsorizzato</span>':(i===0?'<span class="best">La più adatta a te</span>':''))+'<span class="pin">'+(i+1)+'</span></div>'+
       '<div class="bd"><div class="head"><div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+dash+' 163.4"/></svg><b>'+s.c+'</b></div>'+
       '<div><h3>'+esc(p.name)+'</h3><div class="where">'+esc(p.type)+(p.zone?' · '+esc(zshort(p.zone)):'')+' · '+(s.dnear!=null?fmt(s.dnear,1)+' km da '+esc(S.near.label):fmt(dist,1)+' km dal centro')+' · fino a '+p.cap+' ospiti</div><small>su 100 per te · media di tutti '+String(p.gen).replace('.',',')+(p.real&&p.name.indexOf('Pio')===0?'':' (dimostrativa)')+'</small></div></div>'+
       (p.desc?'<p class="pdesc">'+esc(p.desc)+'</p>':'')+'<div class="why">'+whyHtml(p,s)+'</div>'+(p.web?'<p class="note" style="margin:0;border-left:4px solid #30B898;padding-left:10px"><b>Trovata sul web da Claude.</b> '+esc(p.aiWhy)+(p.aiMiss?' <b>Da sapere:</b> '+esc(p.aiMiss):'')+' Prezzo indicativo: verifica prima di prenotare.</p>':'')+(x.sp?'<p class="note" style="margin:0">Pubblicità: la struttura paga per comparire qui. Il punteggio resta calcolato con gli stessi criteri. <a href="#" data-terms="rank">Come ordiniamo i risultati</a></p>':'')+'<div class="m">'+tags+st+critPills(p,s)+cinPill(p)+'<a class="pill" href="'+photoUrl(p)+'" target="_blank" rel="noopener">Vedi foto</a></div>'+
@@ -1807,9 +1807,9 @@ var TERMS={
  guest:['Termini per gli ospiti',[
   ['Che cos\'è Giusto','Giusto confronta strutture ricettive e ti mette in contatto con loro. Non è una struttura ricettiva né un\'agenzia di viaggi e non è parte del contratto di soggiorno.'],
   ['Richiesta e contratto','Quando invii una richiesta, questa arriva alla struttura. Il soggiorno è confermato solo quando la struttura accetta. Il contratto è tra te e la struttura.'],
-  ['Pagamento','Paghi con carta su Giusto, tramite Stripe: il denaro va alla struttura e Giusto trattiene la sua commissione (7% del prezzo, divisa tra te e la struttura; 5% se la struttura ha il Pro). Giusto non risponde del servizio, dei rimborsi e delle contestazioni, che restano alla struttura. Il pagamento online si attiva con il lancio: oggi nessun addebito. Diffida di richieste di pagamento arrivate fuori da Giusto.'],
+  ['Pagamento','Paghi con carta su Giusto, tramite Stripe: il denaro va alla struttura e Giusto trattiene la sua commissione (7% a carico della struttura, 5% con il Pro, 4% con il Business: per te nessuna commissione). Giusto non risponde del servizio, dei rimborsi e delle contestazioni, che restano alla struttura. Il pagamento online si attiva con il lancio: oggi nessun addebito. Diffida di richieste di pagamento arrivate fuori da Giusto.'],
   ['Prezzi','I prezzi sono comunicati dalle strutture. Il confronto con i portali è indicativo e riferito al momento della ricerca. Vale il prezzo confermato dalla struttura. L\'imposta di soggiorno, se prevista, può essere dovuta a parte.'],
-  ['Cosa vede la struttura','La struttura vede date, numero di ospiti e totale; nome e contatti compaiono dopo il tuo pagamento. Se non risponde entro 72 ore ti proponiamo altre strutture.'],['Strutture sponsorizzate','Alcune strutture pagano per comparire tra le prime. Le riconosci dall\'etichetta «Sponsorizzato». Compaiono solo se sono adatte alla tua ricerca e il loro punteggio è calcolato come quello delle altre.'],['Cancellazioni e rimborsi','Valgono le regole della struttura, che deve comunicartele prima della conferma.'],
+  ['Cosa vede la struttura','La struttura vede date, numero di ospiti e totale; nome e contatti compaiono dopo il tuo pagamento. Se non risponde entro 72 ore ti proponiamo altre strutture.'],['Strutture sponsorizzate','Alcune strutture pagano per comparire tra le prime. Le riconosci dall\'etichetta «Sponsorizzato». Compaiono solo se sono adatte alla tua ricerca e il loro punteggio è calcolato come quello delle altre.'],['Cancellazioni e rimborsi','Valgono le regole della struttura, che deve comunicartele prima della conferma.'],['Diritto di recesso','Per i servizi di alloggio con una data o un periodo precisi il diritto di recesso di 14 giorni previsto dal Codice del consumo non si applica (art. 59, lettera n). Restano valide le condizioni di cancellazione della struttura.'],['Segnalazioni','Puoi segnalarci un annuncio falso, illegale o non in regola dal contatto indicato nel sito: valutiamo ogni segnalazione e ti rispondiamo con le motivazioni della decisione, come previsto dal Regolamento europeo sui servizi digitali (DSA).'],['Affitti di transizione','Per i soggiorni da 1 a 6 mesi si firma con la struttura un contratto di locazione transitoria (legge 431/1998), con l\'esigenza temporanea scritta nel contratto. Per te nessuna commissione Giusto.'],
   ['Punteggio e spiegazioni AI','Il punteggio di adattamento e i testi che lo spiegano sono generati in modo automatico, sono indicativi e possono contenere errori. Verifica i dettagli importanti con la struttura.'],
   ['Strutture in regola','Le strutture iscritte dichiarano il proprio CIN e la regolarità dell\'attività. Se noti un annuncio senza CIN o non in regola, segnalacelo.'],
   ['Dati personali','Trovi come trattiamo i tuoi dati nell\'Informativa privacy.'],
@@ -1830,7 +1830,8 @@ var TERMS={
   ['A chi vanno','Alla struttura a cui scrivi, solo dopo il tuo pagamento, ai fornitori tecnici, a Stripe per i pagamenti e ai servizi di intelligenza artificiale che elaborano il testo delle ricerche.'],
   ['Per quanto tempo','Solo il tempo necessario alle finalità, poi vengono cancellati o resi anonimi.'],
   ['I tuoi diritti','Puoi chiedere accesso, correzione, cancellazione, limitazione e portabilità dei dati e opporti al trattamento. Hai diritto di reclamo al Garante per la protezione dei dati personali.'],
-  ['Archiviazione nel browser','Usiamo solo archiviazione tecnica (per esempio ricordare il tuo profilo). Non usiamo cookie di profilazione o pubblicitari. Se in futuro li useremo, ti chiederemo il consenso.'],['Oggi','Nome ed email restano solo nel tuo browser e nessuna richiesta viene inviata.']]]
+  ['Trasferimenti fuori dall\'UE','Alcuni fornitori (hosting Cloudflare, pagamenti Stripe, servizi di intelligenza artificiale) possono trattare dati anche negli Stati Uniti, con le garanzie previste dal GDPR (Data Privacy Framework o clausole contrattuali standard).'],['Archiviazione nel browser','Usiamo solo archiviazione tecnica (per esempio ricordare il tuo profilo, la bozza dell\'annuncio e la tua scelta sui contenuti esterni). Non usiamo cookie di profilazione o pubblicitari. I caratteri di Google Fonts si caricano solo se accetti nel banner; puoi cambiare idea da «Preferenze cookie» in fondo alla pagina.'],['Annunci pubblicati','Quando un host pubblica un annuncio, nome della struttura, città, tipo, prezzo, descrizione, foto e CIN diventano pubblici sulla pagina dell\'annuncio. Email e telefono dell\'host non vengono mostrati.'],['Minori','Il servizio è rivolto a chi ha almeno 18 anni.']]],
+ cookie:['Cookie e archiviazione',[['Cookie tecnici','Il sito usa solo archiviazione tecnica nel browser (localStorage): la tua scelta nel banner, il profilo di ricerca, la bozza dell\'annuncio. Non serve il consenso e puoi cancellarla dalle impostazioni del browser.'],['Contenuti esterni','Se accetti, carichiamo i caratteri da Google Fonts (Google riceve il tuo indirizzo IP). Le mappe e le offerte dei partner si aprono solo quando le chiedi tu, con un tocco.'],['Niente pubblicità','Non usiamo cookie di profilazione, pubblicitari o di statistica di terze parti.'],['Cambiare scelta','Tocca «Preferenze cookie» in fondo alla pagina.']]]
 };
 TERMS.rank=['Come ordiniamo i risultati',[
   ['Il punteggio','Per ogni struttura calcoliamo quanto è adatta a te da 0 a 100. Contano: le recensioni di chi ti somiglia (con poche recensioni ci si avvicina alla media di tutti), quanto la struttura soddisfa ciò che ti importa, se rientra nel budget e quanto è vicina al punto che hai indicato.'],
@@ -1843,7 +1844,7 @@ function openPortal(id){
   var p=byId(id),n=nights(),a=p.price*n,g=usPrice(p)*n;
   var direct=p.mode==='diretta';
   var b=dlg('<h3>Attenzione: su '+p.portal+' paghi di più</h3>'+
-   '<div class="warnbox">'+(direct?esc(p.name)+' è presente su Giusto con prenotazione diretta. Sul portale il prezzo comprende la commissione (circa 15%) che la struttura paga al portale. Su Giusto la struttura paga il 7% (diviso a metà con te), o il 5% con il Pro, quindi il prezzo per te è più basso.':esc(p.name)+' non ha ancora attivato la prenotazione diretta su Giusto: qui è solo in vetrina, quindi il prezzo che vedi è quello del portale, che comprende la commissione di circa il 15%. Con la prenotazione diretta lo pagheresti circa il 9% in meno. Intanto puoi cercare il suo sito ufficiale e chiedere il prezzo diretto.')+'</div>'+
+   '<div class="warnbox">'+(direct?esc(p.name)+' è presente su Giusto con prenotazione diretta. Sul portale il prezzo comprende la commissione (circa 15%) che la struttura paga al portale. Su Giusto la struttura paga il 7%, o il 5% con il Pro, e tu nessuna commissione: per questo il prezzo per te è più basso.':esc(p.name)+' non ha ancora attivato la prenotazione diretta su Giusto: qui è solo in vetrina, quindi il prezzo che vedi è quello del portale, che comprende la commissione di circa il 15%. Con la prenotazione diretta lo pagheresti circa il 9% in meno. Intanto puoi cercare il suo sito ufficiale e chiedere il prezzo diretto.')+'</div>'+
    '<div><div class="dl"><span>Su '+p.portal+' ('+n+(n>1?' notti':' notte')+')</span><b>'+fmt(a)+' €</b></div><div class="dl g"><span>Su Giusto'+(direct?'':' (se attivasse la diretta)')+'</span><b>'+fmt(g)+' €</b></div><div class="dl"><span>Differenza</span><b>'+fmt(a-g)+' €</b></div></div>'+
    '<div class="acts">'+(direct?'<button class="btn" id="dGo" type="button">Richiedi su Giusto</button>':'<a class="btn" href="'+directLink(p)+'" target="_blank" rel="noopener">'+directLabel(p)+'</a><button class="btn ghost" id="dAsk" type="button">Invita la struttura su Giusto</button>')+'<a class="btn ghost" href="'+portalUrl(p)+'" target="_blank" rel="noopener">Continua su '+p.portal+'</a><button class="btn ghost" id="dNo" type="button">Chiudi</button></div>');
   $('#dNo',b).onclick=closeD;
@@ -2775,6 +2776,18 @@ function hostPane(k){
 @media (prefers-reduced-motion:reduce){.ill .iw,.ill::after{animation:none}}
 .tabbar{grid-auto-columns:minmax(0,1fr)}.tabbar button{min-width:0;overflow:hidden;text-overflow:ellipsis}
 html,body{overflow-x:clip}
+/* barra risultati in stile portale */
+.rbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 14px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);position:sticky;top:76px;z-index:5}
+.rbar .rc{font-weight:800;font-size:14.5px;margin-right:auto}
+.rbar .rs{display:flex;gap:6px;flex-wrap:wrap}
+.rbar button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 12px;font:700 13.5px var(--f-body);color:var(--fg);cursor:pointer;min-height:38px}
+.rbar button[aria-pressed="true"]{background:#16324D;color:#fff;border-color:#16324D}
+.rbar .rp{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;flex:1 1 220px}
+.rbar .rp input{flex:1}
+.res.rhide{display:none}
+#results .res{transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+@media(max-width:620px){.rbar{top:64px}.rbar .rc{width:100%}}
+@media(max-width:820px){.rbar{position:static}}
 </style><script id="v12js">(function(){'use strict';
 var D=document,W=window,$=function(s,r){return (r||D).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s))};
 var RM=W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2787,7 +2800,7 @@ var cons=ls('giusto_consenso');
 if(cons==='si')loadFonts();
 else if(!cons){
   var cb=D.createElement('div');cb.id='cbar';cb.setAttribute('role','dialog');cb.setAttribute('aria-label','Preferenze sui contenuti esterni');
-  cb.innerHTML='<p><b>Niente cookie pubblicitari, promesso.</b> Usiamo solo l\'archiviazione tecnica che serve al sito. Se accetti carichiamo anche i caratteri di Google Fonts; le mappe delle offerte si aprono solo quando le chiedi tu. <button type="button" class="linkb" data-terms="privacy">Informativa privacy</button></p><div class="cb"><button type="button" class="cn">Solo il necessario</button><button type="button" class="cy">Accetta</button></div>';
+  cb.innerHTML='<p><b>Niente cookie pubblicitari, promesso.</b> Usiamo solo l\'archiviazione tecnica che serve al sito. Se accetti carichiamo anche i caratteri di Google Fonts; le mappe delle offerte si aprono solo quando le chiedi tu. <button type="button" class="linkb" data-terms="privacy">Informativa privacy</button> · <button type="button" class="linkb" data-terms="cookie">Cookie</button></p><div class="cb"><button type="button" class="cn">Solo il necessario</button><button type="button" class="cy">Accetta</button></div>';
   D.body.appendChild(cb);
   $('.cy',cb).onclick=function(){ls('giusto_consenso','si');loadFonts();cb.remove()};
   $('.cn',cb).onclick=function(){ls('giusto_consenso','no');cb.remove()};
@@ -2945,6 +2958,30 @@ function side(sec,node){var sh=sec&&sec.querySelector('.sh');if(!sh||sec.querySe
 side(D.getElementById('lunghi'),ill('/media/studio-transizione.webp',760,672,'Monolocale arredato per qualche mese: scrivania con portatile, letto, angolo cottura, valigia pronta','Casa per qualche mese, valigia compresa.'));
 side(D.getElementById('come'),ill('/media/bnb-lago.webp',760,740,'Piccolo bed and breakfast sul lago: sala colazioni, reception con le chiavi, camera con balcone','Meno commissioni: più margine per chi ospita, prezzi più bassi per te.'));
 var hp=D.querySelector('#hp-over .sh');if(hp&&!D.querySelector('#hp-over .ill')){var f=ill('/media/bnb-lago.webp',760,740,'Il tuo bed and breakfast sul lago','');var w=D.createElement('div');w.className='sh2';hp.parentNode.insertBefore(w,hp);w.appendChild(hp);w.appendChild(f)}
+})();
+(function(){var D=document,R=D.getElementById('results');if(!R)return;
+var st={sort:'match',max:0,free:false};
+var bar=D.createElement('div');bar.className='rbar';bar.hidden=true;bar.setAttribute('role','region');bar.setAttribute('aria-label','Ordina e filtra i risultati');
+bar.innerHTML='<span class="rc" aria-live="polite"></span><div class="rs" role="group" aria-label="Ordina"><button type="button" data-s="match" aria-pressed="true">Più adatte</button><button type="button" data-s="price" aria-pressed="false">Prezzo più basso</button><button type="button" data-s="km" aria-pressed="false">Più vicine</button></div><button type="button" data-f="free" aria-pressed="false">Solo libere</button><label class="rp"><span>Fino a <output>—</output></span><input type="range" min="0" max="100" step="5" aria-label="Prezzo massimo a notte"></label>';
+R.parentNode.insertBefore(bar,R);
+var rng=bar.querySelector('input'),out=bar.querySelector('output'),cnt=bar.querySelector('.rc'),mo=null;
+function cards(){return [].slice.call(R.querySelectorAll('.res[data-pr]'))}
+function apply(anim){var cs=cards();if(!cs.length){bar.hidden=true;return}bar.hidden=false;
+  var prs=cs.map(function(c){return +c.dataset.pr}).filter(function(v){return v>0});if(!prs.length)prs=[0];var mn=Math.min.apply(0,prs),mx=Math.max.apply(0,prs);
+  if(rng.dataset.mx!==String(mx)){rng.min=Math.floor(mn/5)*5;rng.max=Math.ceil(mx/5)*5;rng.dataset.mx=mx;rng.value=rng.max;st.max=0}
+  out.textContent=(st.max||+rng.max)+' € a notte';
+  var first=anim?cs.map(function(c){return c.getBoundingClientRect().top}):null;
+  var ord=cs.slice().sort(function(a,b){if(st.sort==='price')return (+a.dataset.pr||1e9)-(+b.dataset.pr||1e9);if(st.sort==='km')return a.dataset.km-b.dataset.km;return (b.dataset.sp-a.dataset.sp)*0||b.dataset.sc-a.dataset.sc});
+  if(st.sort==='match'){ord=cs.slice().sort(function(a,b){return (+a.dataset.o)-(+b.dataset.o)})}
+  if(mo)mo.disconnect();ord.forEach(function(c){R.appendChild(c)});if(mo)mo.observe(R,{childList:true});
+  var vis=0;ord.forEach(function(c){var h=(st.free&&c.dataset.busy==='1')||(st.max&&+c.dataset.pr>0&&+c.dataset.pr>st.max);c.classList.toggle('rhide',!!h);if(!h)vis++});
+  cnt.textContent=vis+(vis===1?' struttura':' strutture')+(vis<cs.length?' su '+cs.length:'');
+  if(anim&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){cs.forEach(function(c,i){var d=first[i]-c.getBoundingClientRect().top;if(d&&!c.classList.contains('rhide')){c.style.transition='none';c.style.transform='translateY('+d+'px)';requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.transition='';c.style.transform=''})})}})}
+}
+[].forEach.call(bar.querySelectorAll('[data-s]'),function(b){b.onclick=function(){st.sort=b.dataset.s;[].forEach.call(bar.querySelectorAll('[data-s]'),function(x){x.setAttribute('aria-pressed',x===b)});apply(true)}});
+var fb=bar.querySelector('[data-f]');fb.onclick=function(){st.free=!st.free;fb.setAttribute('aria-pressed',st.free);apply(true)};
+rng.addEventListener('input',function(){st.max=+rng.value>=+rng.max?0:+rng.value;apply(false)});
+var mo=new MutationObserver(function(){cards().forEach(function(c,i){c.dataset.o=i});apply(false)});mo.observe(R,{childList:true});
 })();
 </script><!--v12:end-->
 <!--d3:start-->
@@ -3276,7 +3313,7 @@ if(RES){
 /* ---------- titoli e schede che entrano con un giro leggero ---------- */
 if(!RM&&'IntersectionObserver' in W){
   var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-  $$('#vantaggio .sh,#vantaggio .steps3>.panel,#guida .sh,#recensioni .sh').forEach(function(e,i){
+  $$('#vantaggio .sh,#vantaggio .steps3>.panel,#guida .sh,#recensioni .sh,#spot .sh,#spot .spv,#come .sh,#come .cg4>.panel,#come .ill,#lunghi .sh,#lunghi .ill,#lunghi .omg,#lunghi .lgc,#lunghi .lgh').forEach(function(e,i){
     if(e.getBoundingClientRect().top<W.innerHeight*.9&&e.getBoundingClientRect().bottom>0)return;
     e.classList.add('rv3');io.observe(e)});
 }
