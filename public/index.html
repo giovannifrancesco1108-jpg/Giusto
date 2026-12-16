@@ -3320,4 +3320,30 @@ if(!RM&&'IntersectionObserver' in W){
 })();
 </script>
 <!--d3:end-->
+<!--ctr:start--><style id="ctr">
+/* contrasto leggibile nel pannello match (chiaro e scuro) */
+#mx .mxk{color:#17735D}
+#mx .mxwwhy b{color:#17735D}
+#mx .mxwbig{color:inherit}
+#mx .mxbadge.g{background:#17735D;color:#fff}
+#mx .mxwmiss b{color:#B24A14}
+#mx .gpr .gpg small,#mx .gpr .gpg b{color:#16324D}
+#mx .gpr .gpg small{opacity:.85}
+#mxmapGo{background:#FF8A4C;border-color:#FF8A4C;color:#16324D;font-weight:800}
+.mxreveal{background:linear-gradient(135deg,#1F8F75,#14634F)}
+.mxreveal b{text-shadow:0 1px 2px rgba(0,0,0,.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #mx .mxk,:root:not([data-theme="light"]) #mx .mxwwhy b{color:#7FDCC4}
+ :root:not([data-theme="light"]) #mx .mxwmiss b{color:#F2A273}}
+:root[data-theme="dark"] #mx .mxk,:root[data-theme="dark"] #mx .mxwwhy b{color:#7FDCC4}
+:root[data-theme="dark"] #mx .mxwmiss b{color:#F2A273}
+
+/* testi verdi/arancio leggibili nei risultati e nei pulsanti */
+:root:not([data-theme="dark"]),:root:not([data-theme="dark"])[data-mode]{--good:#17735D;--gain:#A85C0C}
+.save{color:#17735D!important}
+.twobtn .webb,.twobtn .webb:hover{color:#16324D}.twobtn .webb small{color:#16324D;opacity:.85}
+.ic.sur,.ic.sur b{color:#16324D}.ic.sur small{color:#16324D;opacity:.85}
+.aion{background:#17735D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]),:root:not([data-theme="light"])[data-mode]{--good:#7FDCC4;--gain:#F6B94D}:root:not([data-theme="light"]) .save{color:#7FDCC4!important}}
+:root[data-theme="dark"]{--good:#7FDCC4;--gain:#F6B94D}:root[data-theme="dark"] .save{color:#7FDCC4!important}
+</style><!--ctr:end-->
 </body></html>
