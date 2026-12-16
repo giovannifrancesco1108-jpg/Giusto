@@ -21,7 +21,7 @@ globalThis.TMODE='429';r=await w.fetch(post('/api/websearch',{query:'b'}),mkEnv(
 console.log(`\n${ok} ok, ${fail} falliti`);
 // annunci pubblici, sicurezza
 const rows=new Map();
-const fakeDB={prepare:(q)=>{const st={args:[],bind:(...a)=>{st.args=a;return st},run:async()=>{if(/^INSERT/.test(q))rows.set(st.args[0],{id:st.args[0],created:st.args[1],data:st.args[2]});return {}},
+const fakeDB={prepare:(q)=>{const st={args:[],bind:(...a)=>{st.args=a;return st},run:async()=>{if(/^INSERT INTO listings/.test(q))rows.set(st.args[0],{id:st.args[0],created:st.args[1],data:st.args[2]});return {}},
   first:async()=>rows.get(st.args[0])||null,all:async()=>({results:[...rows.values()]})};return st}};
 const envDB={...mkEnv(''),DB:fakeDB};
 r=await w.fetch(new Request('https://g.com/'),mkEnv(''));t('header di sicurezza',r.headers.get('x-content-type-options')==='nosniff'&&!!r.headers.get('strict-transport-security'));

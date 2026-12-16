@@ -7,7 +7,7 @@
 <meta property="og:title" content="Giusto – l'alloggio che ti somiglia"><meta property="og:description" content="Scrivi dove vuoi andare e con chi: Giusto trova il match e ti spiega perché. Host: commissioni dal 7%.">
 <meta property="og:url" content="https://giustohome.com/"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Giusto","url":"https://giustohome.com/"},{"@type":"WebSite","name":"Giusto","url":"https://giustohome.com/","inLanguage":"it-IT"}]}</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-</head><body>
+<script>window.__h0=location.hash</script></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: a calm landscape hero with two doors (ospite / host), then one view at a time.
@@ -962,7 +962,7 @@ body.mxon{overflow:hidden}
     <div class="sh"><p class="eyebrow">PAGAMENTI E REGOLE</p><h2>Come si paga e cosa serve per essere in regola.</h2>
       <p>L'ospite chiede, la struttura conferma, l'ospite paga con carta su Giusto tramite Stripe Connect: il denaro va alla struttura e Giusto trattiene la commissione in automatico. Giusto resta solo aggregatore.</p></div>
     <div class="adv">
-      <div class="panel"><span class="tag" id="stTag">STRIPE: CONFIGURATO</span><h3>Stato del collegamento</h3><p id="stText">Il pagamento online si attiva con il lancio: oggi nessun addebito. Per attivarlo servono un account Stripe con Connect (lo stesso già usato sul sito pioxigarden.com), la chiave pubblicabile in questa pagina e un piccolo servizio sul server che crea il pagamento, per esempio un Worker su Cloudflare. La chiave segreta non va mai messa in una pagina.</p></div>
+      <div class="panel"><span class="tag" id="stTag">STRIPE: IN ATTIVAZIONE</span><h3>Stato del collegamento</h3><p id="stText">Il pagamento online si attiva con il lancio: oggi nessun addebito. Per attivarlo servono un account Stripe con Connect (lo stesso già usato sul sito pioxigarden.com), la chiave pubblicabile in questa pagina e un piccolo servizio sul server che crea il pagamento, per esempio un Worker su Cloudflare. La chiave segreta non va mai messa in una pagina.</p></div>
       <div class="panel"><span class="tag">COME FUNZIONA</span><h3>Richiesta, conferma, pagamento</h3><p>1. L'ospite invia la richiesta. 2. La struttura conferma. 3. L'ospite paga su Giusto: la commissione (7% con Start, 5% con il Pro, 4% con il Business, almeno 3 € netti) resta a Giusto, il resto va alla struttura. 4. Solo dopo il pagamento compaiono nome e contatti. Così la commissione non si aggira.</p></div>
       <div class="panel"><span class="tag">RESTA ALLA STRUTTURA</span><h3>Rimborsi e contestazioni</h3><p>Il contratto di soggiorno è tra struttura e ospite. Rimborsi, cancellazioni e imposta di soggiorno sono a carico della struttura. Giusto, che interviene nel pagamento, applica la ritenuta del 21% sulle locazioni brevi dei privati e comunica i dati al Fisco (con il commercialista Marco Baldi).</p></div>
     </div>
@@ -2811,10 +2811,10 @@ var ckp=$('#ckPref');if(ckp)ckp.onclick=function(){if(confirm('Vuoi rivedere le 
 /* ---------- AI riservata a Pro e Business ---------- */
 function plan(){var p=ls('giusto_piano');return p==='pro'||p==='business'?p:'start'}
 var pd=D.createElement('dialog');pd.id='proDlg';pd.setAttribute('aria-labelledby','proT');
-pd.innerHTML='<div class="in"><p class="eyebrow">FUNZIONE PRO</p><h3 id="proT">L\'AI lavora per chi ha il Pro.</h3><p class="mute">Con il Pro l\'AI scrive l\'annuncio dalle tue foto, ritaglia le immagini e prepara la scheda per Google. E la commissione scende dal 7% al 5%.</p><ul><li>Annuncio scritto dall\'AI</li><li>Ritaglio foto con l\'AI</li><li>Scheda SEO e GEO scritta dall\'AI</li><li>Commissione al 5% invece del 7%</li></ul><div class="pz"><div><small>Mensile</small><b>17,90 €</b><small>al mese</small></div><div><small>Annuale</small><b>159 €</b><small>l\'anno, risparmi circa 56 €</small></div></div><p class="note" id="proNote">Il pagamento con carta tramite Stripe si attiva con il lancio. Fino ad allora puoi scrivere l\'annuncio a mano: funziona tutto il resto.</p><div class="chips" style="margin-top:14px"><button class="btn" type="button" id="proGo">Passa al Pro</button><button class="btn ghost" type="button" id="proNo">Non ora</button></div></div>';
+pd.innerHTML='<div class="in"><p class="eyebrow">FUNZIONE PRO</p><h3 id="proT">L\'AI lavora per chi ha il Pro.</h3><p class="mute">Con il Pro l\'AI scrive l\'annuncio dalle tue foto, ritaglia le immagini e prepara la scheda per Google. E la commissione scende dal 7% al 5%.</p><ul><li>Annuncio scritto dall\'AI</li><li>Ritaglio foto con l\'AI</li><li>Scheda SEO e GEO scritta dall\'AI</li><li>Commissione al 5% invece del 7%</li></ul><div class="pz"><button type="button" class="pzb" data-sub="pro_m"><small>Mensile</small><b>17,90 €</b><small>al mese</small></button><button type="button" class="pzb" data-sub="pro_y"><small>Annuale</small><b>159 €</b><small>l\'anno, risparmi circa 56 €</small></button></div><p class="note" id="proNote">Il pagamento con carta tramite Stripe si attiva con il lancio. Fino ad allora puoi scrivere l\'annuncio a mano: funziona tutto il resto.</p><div class="chips" style="margin-top:14px"><button class="btn" type="button" id="proGo">Passa al Pro</button><button class="btn ghost" type="button" id="proNo">Non ora</button></div></div>';
 D.body.appendChild(pd);
 $('#proNo').onclick=function(){pd.close()};
-$('#proGo').onclick=function(){fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plan:'pro'})}).then(function(r){return r.json().catch(function(){return {}})}).then(function(o){if(o&&o.url&&/^https:\/\/checkout\.stripe\.com\//.test(o.url))location.href=o.url;else $('#proNote').innerHTML='<b>Ci siamo quasi.</b> Il pagamento del Pro si attiva con il lancio: ti avvisiamo appena è pronto.'}).catch(function(){$('#proNote').innerHTML='<b>Ci siamo quasi.</b> Il pagamento del Pro si attiva con il lancio.'})};
+$('#proGo').onclick=function(){if(window.giustoPay)window.giustoPay.subscribe('pro_m',$('#proNote'));else $('#proNote').innerHTML='<b>Ci siamo quasi.</b> Il pagamento del Pro si attiva con il lancio.'};$$('#proDlg [data-sub]').forEach(function(x){x.onclick=function(){if(window.giustoPay)window.giustoPay.subscribe(x.getAttribute('data-sub'),$('#proNote'))}});
 pd.addEventListener('click',function(e){if(e.target===pd)pd.close()});
 function gate(sel){var b=$(sel);if(!b)return;if(plan()==='start')b.classList.add('prolock');
   b.addEventListener('click',function(e){if(plan()!=='start')return;e.preventDefault();e.stopImmediatePropagation();try{pd.showModal()}catch(_){pd.setAttribute('open','')}},true)}
@@ -2892,7 +2892,7 @@ if(form&&!$('.wz',form)){
       ls('giusto_bozza',null);ls('giusto_bozza_passo',null);
       var box=D.createElement('p');box.className='note';box.textContent='Sto mettendo online l\'annuncio…';r.appendChild(box);
       fetch('/api/listings',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)}).then(function(x){return x.json().then(function(o){return {ok:x.ok,o:o}})}).then(function(q){
-        if(q.ok&&q.o&&q.o.id){box.innerHTML='🎉 <b>È online!</b> La pagina pubblica del tuo annuncio: <a href="/s/'+encodeURIComponent(q.o.id)+'" target="_blank" rel="noopener">giustohome.com/s/'+esc(q.o.id)+'</a>'}
+        if(q.ok&&q.o&&q.o.id){box.innerHTML='🎉 <b>È online!</b> La pagina pubblica del tuo annuncio: <a href="/s/'+encodeURIComponent(q.o.id)+'" target="_blank" rel="noopener">giustohome.com/s/'+esc(q.o.id)+'</a>';if(q.o.key&&window.giustoPay)window.giustoPay.saved(q.o.id,q.o.key,data.name,box)}
         else box.textContent=q.o&&q.o.error==='db'?'L\'annuncio è pronto qui. La pubblicazione online si attiva appena colleghiamo il database: non devi rifare nulla.':'Non sono riuscito a metterlo online adesso: riprova tra poco.';
       }).catch(function(){box.textContent='Non sono riuscito a metterlo online adesso: controlla la connessione e riprova.'});
     },60)});
@@ -3346,4 +3346,98 @@ if(!RM&&'IntersectionObserver' in W){
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]),:root:not([data-theme="light"])[data-mode]{--good:#7FDCC4;--gain:#F6B94D}:root:not([data-theme="light"]) .save{color:#7FDCC4!important}}
 :root[data-theme="dark"]{--good:#7FDCC4;--gain:#F6B94D}:root[data-theme="dark"] .save{color:#7FDCC4!important}
 </style><!--ctr:end-->
+<!--pay:start--><style>.paybox{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:12px}
+.paybox .ph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:19px}
+.paybox .tst{font-size:12px;font-weight:800;background:#F6B94D;color:#16324D;border-radius:99px;padding:3px 10px}
+.pmsg{background:rgba(48,184,152,.14);border-radius:12px;padding:10px 12px;margin:0;font-weight:600}
+.pcard{border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px}
+.pcard .pt{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.pcard .pt a{font-size:14px}
+.pbody{display:grid;gap:10px}.pbody p{margin:0}.pbody h4{margin:6px 0 0;font-size:16px}
+.pplan{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pplan span{margin-right:auto}
+.pbk{display:grid;grid-template-columns:1fr;gap:6px;border-top:1px dashed var(--line);padding-top:10px}.pbk .pst{justify-self:start;order:-1}
+.pbk .pst{font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--panel2);white-space:nowrap}
+.pbk.s-authorized .pst{background:#F6B94D;color:#16324D}.pbk.s-paid .pst{background:#17735D;color:#fff}
+.pacts{display:flex;gap:8px;flex-wrap:wrap}
+.pkey summary{cursor:pointer;font-weight:700;font-size:14.5px}
+.pk{display:flex;gap:8px;margin-top:8px}.pk input{flex:1;min-width:0;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;background:var(--panel2);color:inherit}
+.pnew{margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--panel)}.pnew p{margin:0 0 6px}
+.perr:empty{display:none}.perr{color:var(--bad)}
+#proDlg .pzb{font:inherit;color:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--panel2);display:flex;flex-direction:column}
+#proDlg .pzb:hover,#proDlg .pzb:focus-visible{border-color:#30B898;outline:2px solid #30B898}
+</style><script>(function(){'use strict';
+var D=document,$=function(s,r){return (r||D).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s))};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function hosts(){try{var a=JSON.parse(ls('giusto_host')||'[]');return Array.isArray(a)?a.filter(function(h){return h&&h.id&&h.key}):[]}catch(e){return []}}
+function keep(id,key,name){var a=hosts().filter(function(h){return h.id!==id});a.unshift({id:String(id).slice(0,80),key:String(key).slice(0,80),name:String(name||id).slice(0,90)});ls('giusto_host',JSON.stringify(a.slice(0,10)))}
+function eur(c){return (c/100).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+function dt(s){var d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('it-IT',{day:'numeric',month:'short'})}
+var CFG={pay:false,mode:null},ready=fetch('/api/pay/status').then(function(r){return r.json()}).then(function(o){CFG.pay=!!(o&&o.live);CFG.mode=o&&o.mode}).catch(function(){});
+function api(p,b){return fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {}}).then(function(o){if(!r.ok)throw new Error(o.error||'Qualcosa non è andato: riprova.');return o})})}
+function go(u){if(/^https:\/\/(checkout|connect|billing|dashboard)\.stripe\.com\//.test(u))location.href=u;else throw new Error('Indirizzo di pagamento non valido.')}
+function busy(b,t){b.disabled=true;b.dataset.t=b.textContent;b.textContent=t||'Un attimo…'}
+function free(b){b.disabled=false;if(b.dataset.t)b.textContent=b.dataset.t}
+function mlink(h){return location.origin+'/#k='+encodeURIComponent(h.id)+'.'+encodeURIComponent(h.key)}
+
+/* link di gestione: #k=ID.CHIAVE (resta nel telefono, non arriva al server) */
+var mk=/^#k=([a-z0-9-]{3,80})\.([A-Za-z0-9_-]{20,80})$/.exec(window.__h0||location.hash);
+function openPay(){var b=$('#segH');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();setTimeout(function(){var n=$('.hnav [data-hp="pay"]');if(n)n.click();setTimeout(function(){var s=$('#hp-pay');if(s)s.scrollIntoView({block:'start'})},300)},900)}
+if(mk){keep(decodeURIComponent(mk[1]),decodeURIComponent(mk[2]));try{history.replaceState(null,'','/#host')}catch(e){}}
+var Q=new URLSearchParams(location.search),back=Q.get('gestisci'),msg=Q.get('stripe')==='ok'?'Bentornato da Stripe: controllo lo stato del tuo conto.':Q.get('abbonamento')==='ok'?'Abbonamento attivato. Grazie! La commissione più bassa vale dalla prossima prenotazione.':'';
+if(back){try{history.replaceState(null,'','/#host')}catch(e){}}
+
+function box(){var sec=$('#hp-pay');if(!sec)return null;var b=$('#payBox');if(!b){b=D.createElement('div');b.id='payBox';b.className='paybox';var adv=$('.adv',sec);adv?adv.after(b):sec.appendChild(b)}return b}
+function draw(){
+  var b=box();if(!b)return;var tag=$('#stTag'),txt=$('#stText');
+  if(!CFG.pay){if(tag)tag.textContent='STRIPE: IN ATTIVAZIONE';if(txt)txt.textContent='Il pagamento online si attiva appena colleghiamo Stripe: oggi nessun addebito. Pubblica pure l\'annuncio: quando è pronto colleghi il tuo conto da qui.';b.innerHTML='';b.hidden=true;return}
+  b.hidden=false;
+  if(tag)tag.textContent='STRIPE: ATTIVO'+(CFG.mode==='test'?' · PROVA':'');
+  if(txt)txt.textContent='Collega il tuo conto: l\'ospite paga con carta, il denaro arriva a te meno la commissione, e Stripe lo versa sul tuo IBAN.';
+  var H=hosts();
+  b.innerHTML='<div class="ph"><b>I tuoi pagamenti</b>'+(CFG.mode==='test'?'<span class="tst">Modalità prova: nessun addebito vero</span>':'')+'</div>'+(msg?'<p class="pmsg" role="status">'+esc(msg)+'</p>':'')+
+    (H.length?H.map(function(h,i){return '<div class="pcard" data-i="'+i+'"><div class="pt"><b>'+esc(h.name)+'</b><a href="/s/'+encodeURIComponent(h.id)+'" target="_blank" rel="noopener">Pagina pubblica</a></div><div class="pbody"><p class="mute">Controllo lo stato…</p></div></div>'}).join(''):'<p>Quando pubblichi un annuncio da qui, compare in questo riquadro e colleghi il tuo conto Stripe in due minuti.</p>')+
+    '<details class="pkey"><summary>Hai un link di gestione da un altro telefono?</summary><div class="pk"><input id="pkIn" placeholder="Incolla il link di gestione" autocomplete="off" aria-label="Link di gestione"><button class="btn small" type="button" id="pkGo">Aggiungi</button></div><p class="note" id="pkSt"></p></details>';
+  $('#pkGo',b).onclick=function(){var m=/#k=([a-z0-9-]{3,80})\.([A-Za-z0-9_-]{20,80})/.exec($('#pkIn',b).value.trim());if(!m){$('#pkSt',b).textContent='Il link non è valido: deve contenere «#k=».';return}keep(decodeURIComponent(m[1]),decodeURIComponent(m[2]));draw()};
+  H.forEach(function(h,i){load(h,$('.pcard[data-i="'+i+'"] .pbody',b))});
+}
+var ST={authorized:'Da confermare',paid:'Confermata e incassata',declined:'Rifiutata',expired:'Scaduta'};
+function load(h,el){
+  api('/api/pay/host',{id:h.id,key:h.key}).then(function(o){
+    ls('giusto_piano',o.plan==='pro'||o.plan==='business'?o.plan:null);
+    var acc=!o.connected?'<p>Per ricevere i pagamenti collega un conto Stripe: ti chiede dati, documento e IBAN. Lo fai una volta.</p><button class="btn" data-a="connect" type="button">Collega il conto con Stripe</button>'
+      :!o.ready?'<p>⏳ Stripe sta verificando i tuoi dati'+(o.need?' (mancano '+o.need+' informazioni)':'')+'. Finché non è attivo, gli ospiti non possono pagare.</p><button class="btn" data-a="connect" type="button">Completa su Stripe</button>'
+      :'<p>✅ <b>Pagamenti attivi.</b> Sulla tua pagina pubblica gli ospiti possono prenotare e pagare.</p><button class="btn ghost small" data-a="dashboard" type="button">Incassi e bonifici su Stripe</button>';
+    var pl=o.plan==='pro'?'Pro · 5%':o.plan==='business'?'Business · 4%':'Start · 7%';
+    var plan='<div class="pplan"><span>Il tuo piano: <b>'+pl+'</b></span>'+(o.sub?'<button class="btn ghost small" data-a="portal" type="button">Gestisci abbonamento</button>':'<button class="btn ghost small" data-p="pro_m" type="button">Pro 17,90 € al mese</button><button class="btn ghost small" data-p="pro_y" type="button">Pro 159 € l\'anno</button>')+'</div>';
+    var bk=o.bookings||[];
+    var list=bk.length?'<h4>Prenotazioni</h4>'+bk.map(function(x){return '<div class="pbk s-'+esc(x.status)+'"><div><b>'+esc(dt(x.checkin))+' → '+esc(dt(x.checkout))+'</b> · '+x.guests+(x.guests>1?' ospiti':' ospite')+' · '+esc(x.name)+'<br><small>Paga '+eur(x.total)+' · a te '+eur(x.net)+' · commissione '+eur(x.fee)+'</small>'+(x.msg?'<br><small>«'+esc(x.msg)+'»</small>':'')+(x.email?'<br><small>📧 '+esc(x.email)+(x.tel?' · 📞 '+esc(x.tel):'')+'</small>':'')+'</div><span class="pst">'+(ST[x.status]||esc(x.status))+'</span>'+(x.status==='authorized'?'<div class="pacts"><button class="btn small" data-ok="'+esc(x.id)+'" type="button">Accetta e incassa</button><button class="btn ghost small" data-no="'+esc(x.id)+'" type="button">Rifiuta</button></div>':'')+'</div>'}).join('')+'<p class="note">Hai 72 ore per rispondere: dopo circa 7 giorni l\'importo bloccato si libera da solo. I contatti dell\'ospite compaiono quando accetti.</p>'
+      :'<p class="note">Ancora nessuna prenotazione. Le richieste pagate compaiono qui.</p>';
+    el.innerHTML=acc+plan+list+'<details class="pkey"><summary>Link di gestione</summary><p class="note">Serve per gestire questo annuncio da un altro telefono. Tienilo per te: chi lo ha può accettare o rifiutare le prenotazioni.</p><div class="pk"><input readonly value="'+esc(mlink(h))+'" aria-label="Link di gestione"><button class="btn small" type="button" data-a="copy">Copia</button></div></details><p class="note perr" role="alert"></p>';
+    wire(h,el);
+  }).catch(function(e){el.innerHTML='<p class="note">'+esc(e.message)+'</p>'+(/chiave/.test(e.message)?'<button class="btn ghost small" type="button" data-a="forget">Rimuovi da questo telefono</button>':'');var f=$('[data-a=forget]',el);if(f)f.onclick=function(){ls('giusto_host',JSON.stringify(hosts().filter(function(x){return x.id!==h.id})));draw()}});
+}
+function wire(h,el){
+  var er=$('.perr',el);function fail(b){return function(e){free(b);er.textContent=e.message}}
+  $$('[data-a]',el).forEach(function(b){b.onclick=function(){var a=b.getAttribute('data-a');er.textContent='';
+    if(a==='copy'){var i=$('input',b.parentNode);i.select();try{navigator.clipboard.writeText(i.value).then(function(){b.textContent='Copiato'})}catch(e){D.execCommand('copy');b.textContent='Copiato'}return}
+    busy(b);api('/api/pay/'+a,{id:h.id,key:h.key}).then(function(o){go(o.url)}).catch(fail(b))}});
+  $$('[data-p]',el).forEach(function(b){b.onclick=function(){busy(b);api('/api/pay/subscribe',{id:h.id,key:h.key,plan:b.getAttribute('data-p')}).then(function(o){go(o.url)}).catch(fail(b))}});
+  $$('[data-ok],[data-no]',el).forEach(function(b){b.onclick=function(){var yes=b.hasAttribute('data-ok');if(!yes&&!confirm('Rifiuti questa prenotazione? L\'importo bloccato torna subito all\'ospite.'))return;busy(b);
+    api(yes?'/api/pay/accept':'/api/pay/decline',{id:h.id,key:h.key,booking:b.getAttribute(yes?'data-ok':'data-no')}).then(function(){load(h,el)}).catch(fail(b))}});
+}
+window.giustoPay={
+  saved:function(id,key,name,boxEl){keep(id,key,name);var h={id:id,key:key};
+    var p=D.createElement('div');p.className='pnew';p.innerHTML='<p><b>Il tuo link di gestione.</b> Salvalo: serve per collegare Stripe, vedere le prenotazioni e gestire l\'annuncio anche da un altro telefono. Non condividerlo.</p><div class="pk"><input readonly value="'+esc(mlink(h))+'" aria-label="Link di gestione"><button class="btn small" type="button">Copia</button></div>'+(CFG.pay?'<button class="btn" type="button" data-c="1" style="margin-top:10px">Collega ora il conto Stripe</button>':'')+'<p class="note perr"></p>';
+    boxEl.appendChild(p);var cb=$('.pk button',p);cb.onclick=function(){var i=$('input',p);i.select();try{navigator.clipboard.writeText(i.value).then(function(){cb.textContent='Copiato'})}catch(e){D.execCommand('copy');cb.textContent='Copiato'}};
+    var c=$('[data-c]',p);if(c)c.onclick=function(){busy(c);api('/api/pay/connect',{id:id,key:key}).then(function(o){go(o.url)}).catch(function(e){free(c);$('.perr',p).textContent=e.message})};
+    draw()},
+  subscribe:function(plan,note){ready.then(function(){var h=hosts()[0];
+    if(!CFG.pay){note.innerHTML='<b>Ci siamo quasi.</b> Il pagamento del Pro si attiva con il lancio: fino ad allora scrivi l\'annuncio a mano.';return}
+    if(!h){note.innerHTML='<b>Prima pubblica l\'annuncio.</b> L\'abbonamento si collega al tuo annuncio (anche scritto a mano).';return}
+    note.textContent='Ti porto al pagamento sicuro su Stripe…';
+    api('/api/pay/subscribe',{id:h.id,key:h.key,plan:plan}).then(function(o){go(o.url)}).catch(function(e){note.textContent=e.message})})}
+};
+ready.then(function(){draw();if(mk||back||msg)setTimeout(openPay,100)});
+})();
+</script><!--pay:end-->
 </body></html>

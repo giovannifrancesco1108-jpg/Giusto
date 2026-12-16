@@ -1,3 +1,4 @@
+import { payRoute, payTables, newKey } from './pay.js';
 // Giusto: serve il sito e fa da ponte verso l'AI di Cloudflare (Workers AI, piano gratuito).
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const SYSTEM = "Sei l'assistente di Giusto, un aggregatore di alloggi in Italia. Rispondi sempre in italiano. Segui alla lettera il formato richiesto. Non inventare dati che non ti sono stati forniti; quando proponi strutture reali, indica solo quelle che conosci con certezza.";
@@ -53,13 +54,15 @@ function cleanListing(b) {
     guests: Math.max(1, Math.min(16, parseInt(b.guests, 10) || 2)),
     price: Math.max(0, Math.min(5000, Math.round(+b.price || 0))),
     desc: clip(b.desc, 2500), cin: clip(b.cin, 40).toUpperCase(),
+    sp: Math.max(0, Math.min(2, Math.round((+b.sp || 0) * 2) / 2)),
     tags: Array.isArray(b.tags) ? b.tags.slice(0, 12).map(t => clip(t, 40)).filter(Boolean) : []
   };
   const ph = typeof b.photo === 'string' ? b.photo : '';
   if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(ph) && ph.length < 400000) d.photo = ph;
   return d;
 }
-function listingPage(id, d) {
+function listingPage(id, d, canPay, q) {
+  q = q || new URLSearchParams();
   const url = 'https://giustohome.com/s/' + encodeURIComponent(id);
   const ld = { '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: d.name, url, description: d.desc || undefined,
     address: { '@type': 'PostalAddress', addressLocality: d.city, addressCountry: 'IT' }, petsAllowed: d.tags.some(t => /animal/i.test(t)) || undefined };
@@ -74,14 +77,38 @@ function listingPage(id, d) {
     '.c{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 34px rgba(30,70,60,.12)}.ph{aspect-ratio:16/9;background:linear-gradient(135deg,#7FDCC4,#30B898);display:grid;place-items:center;font-size:56px}' +
     '.ph img{width:100%;height:100%;object-fit:cover;display:block}.b{padding:20px}h1{font-size:30px;line-height:1.1;margin:0 0 6px}.m{color:#58695f}.t{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}' +
     '.t span{background:#e4f6f0;color:#1E8A70;border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}a.btn{display:inline-block;background:#30B898;color:#08241c;font-weight:800;text-decoration:none;padding:13px 20px;border-radius:16px;margin-top:12px}' +
-    'header{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-weight:800;font-size:20px}header a{color:#16324D;text-decoration:none}small{color:#58695f}</style></head><body><main>' +
+    'header{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-weight:800;font-size:20px}header a{color:#16324D;text-decoration:none}small{color:#58695f}' +
+    'form.bk *{box-sizing:border-box}form.bk input,form.bk textarea,form.bk button{width:100%;min-width:0}form.bk .ck input{width:20px;flex:none}@media(max-width:520px){form.bk .r{grid-template-columns:1fr}}form.bk{margin-top:16px;border-top:1px solid #dbe7e1;padding-top:16px;display:grid;gap:10px}form.bk .r{display:grid;grid-template-columns:1fr 1fr;gap:10px}form.bk label{display:grid;gap:4px;font-size:14px;font-weight:700;color:#16324D}form.bk input,form.bk textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid #b9cdc4;border-radius:12px;background:#fff;color:#16324D}form.bk .ck{display:flex;gap:8px;align-items:flex-start;font-weight:400}form.bk .ck input{width:20px;height:20px;margin-top:3px}form.bk button{font:inherit;font-weight:800;background:#16324D;color:#fff;border:0;border-radius:16px;padding:14px 20px;min-height:50px}form.bk button:disabled{opacity:.6}.tot{background:#e4f6f0;border-radius:14px;padding:10px 14px;color:#16324D}.ok{background:#e4f6f0;border:1px solid #7FDCC4;color:#16324D;border-radius:14px;padding:12px 14px;margin:12px 0}.ko{background:#fff4e8;border-color:#F6B94D}.er{color:#B24A14;font-weight:700;min-height:1em;margin:0}</style></head><body><main>' +
     '<header><a href="/">Giusto</a></header><article class="c"><div class="ph">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="' + esc(d.name) + '">' : '🏡') + '</div><div class="b">' +
     '<h1>' + esc(d.name) + '</h1><p class="m">' + esc(d.type) + ' · ' + esc(d.city) + ' · fino a ' + d.guests + ' ospiti</p>' +
     (d.tags.length ? '<div class="t">' + d.tags.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>' : '') +
     (d.desc ? '<p>' + esc(d.desc).replace(/\n/g, '<br>') + '</p>' : '') +
     (d.price ? '<p><b>Da ' + d.price + ' € a notte</b> <small>(prezzo indicativo: il totale lo vedi prima di pagare)</small></p>' : '') +
     (d.cin ? '<p><small>CIN ' + esc(d.cin) + '</small></p>' : '') +
-    '<a class="btn" href="/#cerca">Chiedi le date su Giusto</a></div></article><p><small>Annuncio pubblicato dall\'host su Giusto. Contratto di soggiorno tra host e ospite; pagamento con carta su Giusto.</small></p></main></body></html>';
+    (q.get('pagato') ? '<div class="ok" role="status"><b>Richiesta inviata e carta verificata.</b> La struttura ha fino a 72 ore per accettare: l\'addebito avviene solo se accetta. Se rifiuta o non risponde, l\'importo bloccato si libera da solo.</div>' : '') +
+    (q.get('annullato') ? '<div class="ok ko" role="status">Pagamento annullato: non ti è stato addebitato nulla.</div>' : '') +
+    (canPay && d.price ? bookForm(id, d) : '<a class="btn" href="/#cerca">Chiedi le date su Giusto</a>') + '</div></article><p><small>Annuncio pubblicato dall\'host su Giusto. Contratto di soggiorno tra host e ospite; pagamento con carta su Giusto.</small></p></main></body></html>';
+}
+
+function bookForm(id, d) {
+  const t = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  return '<form class="bk" id="bk" novalidate><h2 style="margin:0;font-size:22px;color:#16324D">Prenota</h2>' +
+    '<div class="r"><label>Arrivo<input type="date" name="checkin" min="' + t + '" required></label><label>Partenza<input type="date" name="checkout" min="' + t + '" required></label></div>' +
+    '<label>Ospiti<input type="number" name="guests" min="1" max="' + d.guests + '" value="1" inputmode="numeric"></label>' +
+    '<div class="r"><label>Nome e cognome<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div>' +
+    '<label>Telefono (facoltativo)<input type="tel" name="tel" autocomplete="tel"></label>' +
+    '<label>Messaggio per la struttura (facoltativo)<textarea name="msg" rows="2" maxlength="600"></textarea></label>' +
+    '<p class="tot" id="tot">Scegli le date per vedere il totale.</p>' +
+    '<label class="ck"><input type="checkbox" name="terms"><span>Ho letto i <a href="/#termini">Termini</a> e l\'<a href="/#privacy">Informativa privacy</a>.</span></label>' +
+    '<button type="submit">Continua al pagamento sicuro</button><p class="er" id="er" role="alert"></p>' +
+    '<small>Paghi con carta su Stripe. L\'importo viene solo bloccato: l\'addebito avviene se la struttura accetta entro 72 ore. Nessuna commissione per te.</small></form>' +
+    '<script>(function(){var f=document.getElementById("bk"),P=' + (+d.price || 0) + ',tot=document.getElementById("tot"),er=document.getElementById("er");' +
+    'function n(){var a=Date.parse(f.checkin.value),z=Date.parse(f.checkout.value);return a&&z?Math.round((z-a)/864e5):0}' +
+    'f.oninput=function(){var k=n();tot.textContent=k>0?k+(k>1?" notti":" notte")+" × "+P+" € = "+(k*P)+" € in totale":"Scegli le date per vedere il totale."};' +
+    'f.onsubmit=function(e){e.preventDefault();er.textContent="";var b=f.querySelector("button");if(n()<1){er.textContent="Controlla le date.";return}if(!f.terms.checked){er.textContent="Accetta Termini e Informativa privacy.";return}b.disabled=true;b.textContent="Un attimo…";' +
+    'fetch("/api/pay/book",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({listing:' + JSON.stringify(id) + ',checkin:f.checkin.value,checkout:f.checkout.value,guests:f.guests.value,name:f.name.value,email:f.email.value,tel:f.tel.value,msg:f.msg.value,terms:f.terms.checked})})' +
+    '.then(function(r){return r.json()}).then(function(o){if(o.url){location.href=o.url;return}er.textContent=o.error||"Non riesco ad aprire il pagamento.";b.disabled=false;b.textContent="Continua al pagamento sicuro"})' +
+    '.catch(function(){er.textContent="Connessione assente: riprova.";b.disabled=false;b.textContent="Continua al pagamento sicuro"})}})()</script>';
 }
 
 async function handle(request, env) {
@@ -106,7 +133,7 @@ async function handle(request, env) {
       }
     }
     if (url.pathname === '/api/config') {
-      return Response.json({ stay22: env.STAY22_AID || null, search: !!env.TAVILY_API_KEY });
+      return Response.json({ stay22: env.STAY22_AID || null, search: !!env.TAVILY_API_KEY, pay: !!(env.STRIPE_SECRET_KEY && env.DB) });
     }
     if (url.pathname === '/api/websearch') {
       if (request.method !== 'POST') return new Response('Metodo non ammesso', { status: 405 });
@@ -171,17 +198,22 @@ async function handle(request, env) {
       const slug = (d.name + '-' + d.city).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
       const id = slug + '-' + crypto.randomUUID().slice(0, 6);
       await base.prepare('INSERT INTO listings (id, created, data) VALUES (?, ?, ?)').bind(id, Date.now(), JSON.stringify(d)).run();
-      return Response.json({ id });
+      // chiave di gestione: serve all'host per collegare Stripe e vedere le richieste. Salviamo solo la sua impronta.
+      await payTables(base);
+      const key = newKey();
+      const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key)))].map(x => x.toString(16).padStart(2, '0')).join('');
+      await base.prepare('INSERT INTO hosts (id, keyhash, plan, updated) VALUES (?, ?, ?, ?)').bind(id, h, 'start', Date.now()).run();
+      return Response.json({ id, key });
     }
-    if (url.pathname === '/api/checkout') {
-      return Response.json({ error: 'presto' }, { status: 503 });
-    }
+    { const pr = await payRoute(request, env, url, url.pathname.startsWith('/api/pay/') || url.pathname === '/api/stripe/webhook' || url.pathname === '/api/checkout' ? await db(env) : null, limited); if (pr) return pr; }
     if (url.pathname.startsWith('/s/')) {
       const id = decodeURIComponent(url.pathname.slice(3)).replace(/[^a-z0-9-]/g, '').slice(0, 80);
       const base = await db(env);
       const row = base && id ? await base.prepare('SELECT data FROM listings WHERE id = ?').bind(id).first() : null;
       if (!row) return new Response('<!doctype html><html lang="it"><meta charset="utf-8"><title>Annuncio non trovato | Giusto</title><meta name="robots" content="noindex"><p style="font:18px system-ui;padding:30px">Questo annuncio non c\'è (o non c\'è più). <a href="/">Torna su Giusto</a></p>', { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
-      return new Response(listingPage(id, JSON.parse(row.data)), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+      let canPay = false;
+      if (env.STRIPE_SECRET_KEY) { await payTables(base); const h = await base.prepare('SELECT ready FROM hosts WHERE id = ?').bind(id).first(); canPay = !!(h && h.ready); }
+      return new Response(listingPage(id, JSON.parse(row.data), canPay, url.searchParams), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': url.search ? 'no-store' : 'public, max-age=120' } });
     }
     if (url.pathname === '/sitemap.xml') {
       const base = await db(env);
